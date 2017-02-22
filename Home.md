@@ -97,10 +97,7 @@ Use __8 space__ indents for line wraps:
 Instrument i =
         someLongExpression(that, wouldNotFit, on, one, line);
 ```
-###2.2 Block indentation: +2 spaces
-
-Each time a new block or block-like construct is opened, the indent increases by two spaces. When the block ends, the indent returns to the previous indent level. The indent level applies to both code and comments throughout the block. 
-###2.3 XML spaces
+###2.2 XML spaces
 One attribute per line, indented by 4 spaces
 
 #Comments
