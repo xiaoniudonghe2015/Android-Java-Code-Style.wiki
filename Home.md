@@ -1,4 +1,4 @@
-### 2.2.8 Order import statements
+###1.Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
 
@@ -14,10 +14,10 @@ To exactly match the IDE settings, the imports should be:
 * Alphabetically ordered within each grouping, with capital letters before lower case letters (e.g. Z before a).
 * There should be a blank line between each major grouping (android, com, junit, net, org, java, javax).
 
-###Comments
+###2.1Comments
 
-Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
-
+__Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.__
+```java
 /*
  * Copyright (C) 2015 The Android Open Source Project
  *
@@ -49,18 +49,19 @@ import java.sql.SQLException;
 public class Foo {
     ...
 }
+```
 
-Every class and nontrivial public method you write must contain a Javadoc comment with at least one sentence describing what the class or method does. This sentence should start with a third person descriptive verb.
+__Every class and nontrivial public method you write must contain a Javadoc comment with at least one sentence describing what the class or method does. This sentence should start with a third person descriptive verb.__
 
 Examples:
-
+```java
 /** Returns the correctly rounded positive square root of a double value. */
 static double sqrt(double a) {
     ...
 }
-
+```
 or
-
+```java
 /**
  * Constructs a new String by converting the specified array of
  * bytes using the platform's default character encoding.
@@ -68,25 +69,25 @@ or
 public String(byte[] bytes) {
     ...
 }
-
-You do not need to write Javadoc for trivial get and set methods such as setFoo() if all your Javadoc would say is "sets Foo". If the method does something more complex (such as enforcing a constraint or has an important side effect), then you must document it. If it's not obvious what the property "Foo" means, you should document it.
+```
+__You do not need to write Javadoc for trivial get and set methods such as setFoo() if all your Javadoc would say is "sets Foo". If the method does something more complex (such as enforcing a constraint or has an important side effect), then you must document it. If it's not obvious what the property "Foo" means, you should document it.__
 
 Every method you write, public or otherwise, would benefit from Javadoc. Public methods are part of an API and therefore require Javadoc. Android does not currently enforce a specific style for writing Javadoc comments, but you should follow the instructions How to Write Doc Comments for the Javadoc Tool.
 
 
 
 
-Use TODO Comments
+###2.2Use TODO Comments
 
-Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:
-
+__Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:__
+```java
 // TODO: Remove this code after the UrlTable2 has been checked in.
-
+```
 and
-
+```java
 // TODO: Change this to use a flag instead of a constant.
-
-If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").
+```
+__If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").__
 
 ### 2.2.4 Use spaces for indentation
 
