@@ -105,9 +105,9 @@ __Vertical Whitespace__
 
 A single blank line appears:
 
-    1.Between consecutive members or initializers of a class: fields, constructors, methods, nested classes, static initializers, and instance initializers.
+    *`1.Between consecutive members or initializers of a class: fields, constructors, methods, nested classes, static initializers, and instance initializers.
         __Exception__: A blank line between two consecutive fields (having no other code between them) is optional. Such blank lines are used as needed to create logical groupings of fields.
-        __Exception__: Blank lines between enum constants are covered in Section 4.8.1.
+        __Exception__: Blank lines between enum constants are covered in Section 4.8.1.`
     2.Between statements, as needed to organize the code into logical subsections.
     3.Optionally before the first member or initializer, or after the last member or initializer of the class (neither encouraged nor discouraged).
     4.As required by other sections of this document (such as Section 3, Source file structure, and Section 3.3, Import statements).
