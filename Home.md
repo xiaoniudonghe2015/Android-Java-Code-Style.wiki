@@ -108,6 +108,8 @@ Instrument i =
 ###3.2 Block indentation: +2 spaces
 
 Each time a new block or block-like construct is opened, the indent increases by two spaces. When the block ends, the indent returns to the previous indent level. The indent level applies to both code and comments throughout the block. 
+###3.3 XML spaces
+One attribute per line, indented by 4 spaces
 
 ### 4. Annotations
 
