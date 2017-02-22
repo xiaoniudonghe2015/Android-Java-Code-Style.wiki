@@ -1,4 +1,13 @@
-### 1. Order import statements
+# 1. Orders
+##1.1 
+__①Class/interface documentation comment (/**...*/)__
+__②class or interface statement__
+__③Class/interface implementation comment (/*...*/), if necessary__
+__④Class (static) variables__
+__⑤Instance variables__
+__⑥Constructors__
+__⑦Methods__
+###1.2 Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
 
