@@ -100,6 +100,62 @@ Instrument i =
 ###2.2 XML spaces
 One attribute per line, indented by 4 spaces
 
+###2.3 Whitespace
+__Vertical Whitespace__
+
+A single blank line appears:
+
+    1.Between consecutive members or initializers of a class: fields, constructors, methods, nested classes, static initializers, and instance initializers.
+        __Exception__: A blank line between two consecutive fields (having no other code between them) is optional. Such blank lines are used as needed to create logical groupings of fields.
+        __Exception__: Blank lines between enum constants are covered in Section 4.8.1.
+    2.Between statements, as needed to organize the code into logical subsections.
+    3.Optionally before the first member or initializer, or after the last member or initializer of the class (neither encouraged nor discouraged).
+    4.As required by other sections of this document (such as Section 3, Source file structure, and Section 3.3, Import statements).
+
+Multiple consecutive blank lines are permitted, but never required (or encouraged).
+
+__Horizontal whitespace__
+
+Beyond where required by the language or other style rules, and apart from literals, comments and Javadoc, a single ASCII space also appears in the following places only.
+
+    1.Separating any reserved word, such as if, for or catch, from an open parenthesis (() that follows it on that line
+    2.Separating any reserved word, such as else or catch, from a closing curly brace (}) that precedes it on that line
+    3.Before any open curly brace ({), with two exceptions:
+        @SomeAnnotation({a, b}) (no space is used)
+        String[][] x = {{"foo"}}; (no space is required between {{, by item 8 below)
+    4.On both sides of any binary or ternary operator. This also applies to the following "operator-like" symbols:
+        the ampersand in a conjunctive type bound: <T extends Foo & Bar>
+        the pipe for a catch block that handles multiple exceptions: catch (FooException | BarException e)
+        the colon (:) in an enhanced for ("foreach") statement
+        the arrow in a lambda expression: (String str) -> str.length()
+    but not
+        the two colons (::) of a method reference, which is written like Object::toString
+        the dot separator (.), which is written like object.toString()
+    5.After ,:; or the closing parenthesis ()) of a cast
+    6.On both sides of the double slash (//) that begins an end-of-line comment. Here, multiple spaces are allowed, but not required.
+    7.Between the type and variable of a declaration: List<String> list
+    8.Optional just inside both braces of an array in [ Opcional sólo dentro de ambas abrazaderas de un inicializador de matriz] [ Opcional sólo dentro de ambas abrazaderas de un inicializador de matriz] itializer
+        new int[] {5, 6} and new int[] { 5, 6 } are both valid
+
+This rule is never interpreted as requiring or forbidding additional space at the start or end of a line; it addresses only interior space.
+
+__Horizontal alignment: never required__
+
+Terminology Note: Horizontal alignment is the practice of adding a variable number of additional spaces in your code with the goal of making certain tokens appear directly below certain other tokens on previous lines.
+
+This practice is permitted, but is never required by Google Style. It is not even required to maintain horizontal alignment in places where it was already used.
+
+Here is an example without alignment, then using alignment:
+```java
+private int x; // this is fine
+private Color color; // this too
+
+private int   x;      // permitted, but future edits
+private Color color;  // may leave it unaligned
+```
+
+Tip: Alignment can aid readability, but it creates problems for future maintenance. Consider a future change that needs to touch just one line. This change may leave the formerly-pleasing formatting mangled, and that is allowed. More often it prompts the coder (perhaps you) to adjust whitespace on nearby lines as well, possibly triggering a cascading series of reformattings. That one-line change now has a "blast radius." This can at worst result in pointless busywork, but at best it still corrupts version history information, slows down reviewers and exacerbates merge conflicts.
+
 #Comments
 ### 3.1 Comments
 
