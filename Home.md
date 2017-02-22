@@ -101,86 +101,39 @@ and
 
 If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").
 
-##Spaces
-We use four (4) space indents for blocks and never tabs. When in doubt, be consistent with the surrounding code.
-We use eight (8) space indents for line wraps, including function calls and assignments. For example, this is correct:
-`Instrument i =
-        someLongExpression(that, wouldNotFit, on, one, line);`
-and this is not correct:
-`Instrument i =
-    someLongExpression(that, wouldNotFit, on, one, line);`
+### 2.2.4 Use spaces for indentation
 
-Block indentation: +2 spaces
-Each time a new block or block-like construct is opened, the indent increases by two spaces. When the block ends, the indent returns to the previous indent level. The indent level applies to both code and comments throughout the block. (See the example in Section 4.1.2, Nonempty blocks: K & R Style.)
+Use __4 space__ indents for blocks:
 
+```java
+if (x == 1) {
+    x++;
+}
+```
 
+Use __8 space__ indents for line wraps:
 
-4.6 Whitespace
-4.6.1 Vertical Whitespace
+```java
+Instrument i =
+        someLongExpression(that, wouldNotFit, on, one, line);
+```
+#### 2.2.6.2 Annotations style
 
-A single blank line appears:
+__Classes, Methods and Constructors__
 
-    Between consecutive members or initializers of a class: fields, constructors, methods, nested classes, static initializers, and instance initializers.
-        Exception: A blank line between two consecutive fields (having no other code between them) is optional. Such blank lines are used as needed to create logical groupings of fields.
-        Exception: Blank lines between enum constants are covered in Section 4.8.1.
-    Between statements, as needed to organize the code into logical subsections.
-    Optionally before the first member or initializer, or after the last member or initializer of the class (neither encouraged nor discouraged).
-    As required by other sections of this document (such as Section 3, Source file structure, and Section 3.3, Import statements).
+When annotations are applied to a class, method, or constructor, they are listed after the documentation block and should appear as __one annotation per line__ .
 
-Multiple consecutive blank lines are permitted, but never required (or encouraged).
-4.6.2 Horizontal whitespace
+```java
+/* This is the documentation block about the class */
+@AnnotationA
+@AnnotationB
+public class MyAnnotatedClass { }
+```
 
-Beyond where required by the language or other style rules, and apart from literals, comments and Javadoc, a single ASCII space also appears in the following places only.
+__Fields__
 
-    Separating any reserved word, such as if, for or catch, from an open parenthesis (() that follows it on that line
-    Separating any reserved word, such as else or catch, from a closing curly brace (}) that precedes it on that line
-    Before any open curly brace ({), with two exceptions:
-        @SomeAnnotation({a, b}) (no space is used)
-        String[][] x = {{"foo"}}; (no space is required between {{, by item 8 below)
-    On both sides of any binary or ternary operator. This also applies to the following "operator-like" symbols:
-        the ampersand in a conjunctive type bound: <T extends Foo & Bar>
-        the pipe for a catch block that handles multiple exceptions: catch (FooException | BarException e)
-        the colon (:) in an enhanced for ("foreach") statement
-        the arrow in a lambda expression: (String str) -> str.length()
-    but not
-        the two colons (::) of a method reference, which is written like Object::toString
-        the dot separator (.), which is written like object.toString()
-    After ,:; or the closing parenthesis ()) of a cast
-    On both sides of the double slash (//) that begins an end-of-line comment. Here, multiple spaces are allowed, but not required.
-    Between the type and variable of a declaration: List<String> list
-    Optional just inside both braces of an array initializer
-        new int[] {5, 6} and new int[] { 5, 6 } are both valid
+Annotations applying to fields should be listed __on the same line__, unless the line reaches the maximum line length.
 
-This rule is never interpreted as requiring or forbidding additional space at the start or end of a line; it addresses only interior space.
-
-4.6.3 Horizontal alignment: never required
-
-Terminology Note: Horizontal alignment is the practice of adding a variable number of additional spaces in your code with the goal of making certain tokens appear directly below certain other tokens on previous lines.
-
-This practice is permitted, but is never required by Google Style. It is not even required to maintain horizontal alignment in places where it was already used.
-
-Here is an example without alignment, then using alignment:
-
-private int x; // this is fine
-private Color color; // this too
-
-private int   x;      // permitted, but future edits
-private Color color;  // may leave it unaligned
-
-Tip: Alignment can aid readability, but it creates problems for future maintenance. Consider a future change that needs to touch just one line. This change may leave the formerly-pleasing formatting mangled, and that is allowed. More often it prompts the coder (perhaps you) to adjust whitespace on nearby lines as well, possibly triggering a cascading series of reformattings. That one-line change now has a "blast radius." This can at worst result in pointless busywork, but at best it still corrupts version history information, slows down reviewers and exacerbates merge conflicts.
-###Annotations
-Annotations should precede other modifiers for the same language element. Simple marker annotations (e.g. @Override) can be listed on the same line with the language element. If there are multiple annotations, or parameterized annotations, they should each be listed one-per-line in alphabetical order.
-
-Android standard practices for the three predefined annotations in Java are:
-
-    @Deprecated: The @Deprecated annotation must be used whenever the use of the annotated element is discouraged. If you use the @Deprecated annotation, you must also have a @deprecated Javadoc tag and it should name an alternate implementation. In addition, remember that a @Deprecated method is still supposed to work. If you see old code that has a @deprecated Javadoc tag, please add the @Deprecated annotation.
-    @Override: The @Override annotation must be used whenever a method overrides the declaration or implementation from a super-class. For example, if you use the @inheritdocs Javadoc tag, and derive from a class (not an interface), you must also annotate that the method @Overrides the parent class's method.
-    @SuppressWarnings: The @SuppressWarnings annotation should be used only under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, so as to ensure that all warnings reflect actual problems in the code.
-
-    When a @SuppressWarnings annotation is necessary, it must be prefixed with a TODO comment that explains the "impossible to eliminate" condition. This will normally identify an offending class that has an awkward interface. For example:
-
-    // TODO: The third-party class com.third.useful.Utility.rotate() needs generics
-    @SuppressWarnings("generic-cast")
-    List<String> blix = Utility.rotate(blax);
-
-    When a @SuppressWarnings annotation is required, the code should be refactored to isolate the software elements where the annotation applies.
+```java
+@Nullable @Mock DataManager mDataManager;
+```
