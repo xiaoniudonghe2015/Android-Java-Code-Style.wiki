@@ -200,16 +200,11 @@ When annotations are applied to a class, method, or constructor, they are listed
 @AnnotationB
 public class MyAnnotatedClass { }
 ```
-__Exception__: A single parameterless annotation may instead appear together with the first line of the signature, for example:
-
 ```java
 @Override 
 public int hashCode() { ... }
 ```
 __Fields__
-
-Annotations applying to fields should be listed __on the same line__, unless the line reaches the maximum line length.
-
 ```java
 @Nullable @Mock 
 DataManager mDataManager;
