@@ -1,4 +1,4 @@
-###1.Order import statements
+### 1. Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
 
@@ -14,7 +14,7 @@ To exactly match the IDE settings, the imports should be:
 * Alphabetically ordered within each grouping, with capital letters before lower case letters (e.g. Z before a).
 * There should be a blank line between each major grouping (android, com, junit, net, org, java, javax).
 
-###2.1Comments
+### 2.1 Comments
 
 __Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.__
 ```java
@@ -77,7 +77,7 @@ Every method you write, public or otherwise, would benefit from Javadoc. Public 
 
 
 
-###2.2Use TODO Comments
+### 2.2 Use TODO Comments
 
 __Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:__
 ```java
@@ -89,7 +89,7 @@ and
 ```
 __If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").__
 
-### 2.2.4 Use spaces for indentation
+### 3. Use spaces for indentation
 
 Use __4 space__ indents for blocks:
 
@@ -105,9 +105,9 @@ Use __8 space__ indents for line wraps:
 Instrument i =
         someLongExpression(that, wouldNotFit, on, one, line);
 ```
-### 2.2.6 Annotations
+### 4. Annotations
 
-#### 2.2.6.1 Annotations practices
+#### 4.1 Annotations practices
 
 According to the Android code style guide, the standard practices for some of the predefined annotations in Java are:
 
@@ -115,7 +115,7 @@ According to the Android code style guide, the standard practices for some of th
 
 * `@SuppressWarnings`: The @SuppressWarnings annotation should only be used under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, so as to ensure that all warnings reflect actual problems in the code.
 
-#### 2.2.6.2 Annotations style
+#### 4.2 Annotations style
 
 __Classes, Methods and Constructors__
 
