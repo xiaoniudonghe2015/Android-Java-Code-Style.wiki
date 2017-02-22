@@ -89,7 +89,7 @@ and
 ```
 If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").
 
-### 3. Use spaces for indentation
+### 3.1 Use spaces for indentation
 
 Use __4 space__ indents for blocks:
 
@@ -105,6 +105,10 @@ Use __8 space__ indents for line wraps:
 Instrument i =
         someLongExpression(that, wouldNotFit, on, one, line);
 ```
+###3.2 Block indentation: +2 spaces
+
+Each time a new block or block-like construct is opened, the indent increases by two spaces. When the block ends, the indent returns to the previous indent level. The indent level applies to both code and comments throughout the block. 
+
 ### 4. Annotations
 
 #### 4.1 Annotations practices
