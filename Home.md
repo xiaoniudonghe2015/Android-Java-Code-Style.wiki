@@ -1,13 +1,5 @@
-# 1. Orders
-##1.1 
-__①Class/interface documentation comment (/**...*/)__
-__②class or interface statement__
-__③Class/interface implementation comment (/*...*/), if necessary__
-__④Class (static) variables__
-__⑤Instance variables__
-__⑥Constructors__
-__⑦Methods__
-###1.2 Order import statements
+## 1. Orders
+###1.1 Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
 
@@ -22,6 +14,66 @@ To exactly match the IDE settings, the imports should be:
 
 * Alphabetically ordered within each grouping, with capital letters before lower case letters (e.g. Z before a).
 * There should be a blank line between each major grouping (android, com, junit, net, org, java, javax).
+### 1.2 Class member ordering
+
+There is no single correct solution for this but using a __logical__ and __consistent__ order will improve code learnability and readability. It is recommendable to use the following order:
+
+1. Constants
+2. Fields
+3. Constructors
+4. Override methods and callbacks (public or private)
+5. Public methods
+6. Private methods
+7. Inner classes or interfaces
+
+Example:
+
+```java
+public class MainActivity extends Activity {
+
+	private String mTitle;
+    private TextView mTextViewTitle;
+
+    public void setTitle(String title) {
+    	mTitle = title;
+    }
+
+    @Override
+    public void onCreate() {
+        ...
+    }
+
+    private void setUpView() {
+        ...
+    }
+
+    static class AnInnerClass {
+
+    }
+
+}
+```
+
+If your class is extending an __Android component__ such as an Activity or a Fragment, it is a good practice to order the override methods so that they __match the component's lifecycle__. For example, if you have an Activity that implements `onCreate()`, `onDestroy()`, `onPause()` and `onResume()`, then the correct order is:
+
+```java
+public class MainActivity extends Activity {
+
+	//Order matches Activity lifecycle
+    @Override
+    public void onCreate() {}
+
+    @Override
+    public void onResume() {}
+
+    @Override
+    public void onPause() {}
+
+    @Override
+    public void onDestroy() {}
+
+}
+```
 
 ### 2.1 Comments
 
