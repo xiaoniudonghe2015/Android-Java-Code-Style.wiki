@@ -1,6 +1,5 @@
 1. [Orders](#orders)
-2. [Spaces](#spaces)
-3. [Comments](#comments)
+2. [Comments](#comments)
 3. [Annotations](#annotations)
 
 #Orders
