@@ -81,27 +81,6 @@ public class MainActivity extends Activity {
 
 }
 ```
-#Spaces
-### 2.1 Use spaces for indentation
-
-Use __4 space__ indents for blocks:
-
-```java
-if (x == 1) {
-    x++;
-}
-```
-
-Use __8 space__ indents for line wraps:
-
-```java
-Instrument i =
-        someLongExpression(that, wouldNotFit, on, one, line);
-```
-###2.2 XML spaces
-One attribute per line, indented by 4 spaces
-
-
 #Comments
 ### 3.1 Comments
 
@@ -162,21 +141,6 @@ public String(byte[] bytes) {
 You do not need to write Javadoc for trivial get and set methods such as setFoo() if all your Javadoc would say is "sets Foo". If the method does something more complex (such as enforcing a constraint or has an important side effect), then you must document it. If it's not obvious what the property "Foo" means, you should document it.
 
 Every method you write, public or otherwise, would benefit from Javadoc. Public methods are part of an API and therefore require Javadoc. Android does not currently enforce a specific style for writing Javadoc comments, but you should follow the instructions How to Write Doc Comments for the Javadoc Tool.
-
-
-
-
-### 3.2 Use TODO Comments
-
-Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:
-```java
-// TODO: Remove this code after the UrlTable2 has been checked in.
-```
-and
-```java
-// TODO: Change this to use a flag instead of a constant.
-```
-If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").
 
 #Annotations
 
