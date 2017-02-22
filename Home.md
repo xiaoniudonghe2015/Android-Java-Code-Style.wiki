@@ -1,32 +1,19 @@
-###Orders
+### 2.2.8 Order import statements
+
+If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
 
 The ordering of import statements is:
 
-    Android imports
-
-    Imports from third parties (com, junit, net, org)
-
-    java and javax
+1. Android imports
+2. Imports from third parties (com, junit, net, org)
+3. java and javax
+4. Same project imports
 
 To exactly match the IDE settings, the imports should be:
 
-    Alphabetical within each grouping, with capital letters before lower case letters (e.g. Z before a).
+* Alphabetically ordered within each grouping, with capital letters before lower case letters (e.g. Z before a).
+* There should be a blank line between each major grouping (android, com, junit, net, org, java, javax).
 
-    Separated by a blank line between each major grouping (android, com, junit, net, org, java, javax).
-
-Originally, there was no style requirement on the ordering, meaning IDEs were either always changing the ordering or IDE developers had to disable the automatic import management features and manually maintain the imports. This was deemed bad. When java-style was asked, the preferred styles varied wildly and it came down to Android needing to simply "pick an ordering and be consistent." So we chose a style, updated the style guide, and made the IDEs obey it. We expect that as IDE users work on the code, imports in all packages will match this pattern without extra engineering effort.
-
-This style was chosen such that:
-
-    The imports people want to look at first tend to be at the top (android).
-
-    The imports people want to look at least tend to be at the bottom (java).
-
-    Humans can easily follow the style.
-
-    IDEs can follow the style.
-
-The use and location of static imports have been mildly controversial issues. Some people prefer static imports to be interspersed with the remaining imports, while some prefer them to reside above or below all other imports. Additionally, we have not yet determined how to make all IDEs use the same ordering. Since many consider this a low priority issue, just use your judgement and be consistent.
 ###Comments
 
 Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
