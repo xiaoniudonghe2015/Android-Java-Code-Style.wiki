@@ -16,7 +16,7 @@ To exactly match the IDE settings, the imports should be:
 
 ### 2.1 Comments
 
-__Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.__
+Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
 ```java
 /*
  * Copyright (C) 2015 The Android Open Source Project
@@ -51,7 +51,7 @@ public class Foo {
 }
 ```
 
-__Every class and nontrivial public method you write must contain a Javadoc comment with at least one sentence describing what the class or method does. This sentence should start with a third person descriptive verb.__
+Every class and nontrivial public method you write must contain a Javadoc comment with at least one sentence describing what the class or method does. This sentence should start with a third person descriptive verb.
 
 Examples:
 ```java
@@ -70,7 +70,7 @@ public String(byte[] bytes) {
     ...
 }
 ```
-__You do not need to write Javadoc for trivial get and set methods such as setFoo() if all your Javadoc would say is "sets Foo". If the method does something more complex (such as enforcing a constraint or has an important side effect), then you must document it. If it's not obvious what the property "Foo" means, you should document it.__
+You do not need to write Javadoc for trivial get and set methods such as setFoo() if all your Javadoc would say is "sets Foo". If the method does something more complex (such as enforcing a constraint or has an important side effect), then you must document it. If it's not obvious what the property "Foo" means, you should document it.
 
 Every method you write, public or otherwise, would benefit from Javadoc. Public methods are part of an API and therefore require Javadoc. Android does not currently enforce a specific style for writing Javadoc comments, but you should follow the instructions How to Write Doc Comments for the Javadoc Tool.
 
@@ -79,7 +79,7 @@ Every method you write, public or otherwise, would benefit from Javadoc. Public 
 
 ### 2.2 Use TODO Comments
 
-__Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:__
+Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:
 ```java
 // TODO: Remove this code after the UrlTable2 has been checked in.
 ```
@@ -87,7 +87,7 @@ and
 ```java
 // TODO: Change this to use a flag instead of a constant.
 ```
-__If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").__
+If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").
 
 ### 3. Use spaces for indentation
 
