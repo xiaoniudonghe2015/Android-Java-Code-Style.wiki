@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
 }
 ```
 #Comments
-### 3.1 Comments
+### 2.1 Comments
 
 Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
 ```java
@@ -143,7 +143,7 @@ Every method you write, public or otherwise, would benefit from Javadoc. Public 
 
 #Annotations
 
-#### 4.1 Annotations practices
+#### 3.1 Annotations practices
 
 According to the Android code style guide, the standard practices for some of the predefined annotations in Java are:
 * `@Deprecated`: The @Deprecated annotation must be used whenever the use of the annotated element is discouraged. If you use the @Deprecated annotation, you must also have a @deprecated Javadoc tag and it should name an alternate implementation. In addition, remember that a @Deprecated method is still supposed to work. If you see old code that has a @deprecated Javadoc tag, please add the @Deprecated annotation. 
@@ -151,7 +151,7 @@ According to the Android code style guide, the standard practices for some of th
 
 * `@SuppressWarnings`: The @SuppressWarnings annotation should only be used under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, so as to ensure that all warnings reflect actual problems in the code.
 
-#### 4.2 Annotations style
+#### 3.2 Annotations style
 
 __Classes, Methods and Constructors__
 
