@@ -1,9 +1,5 @@
-1. [Orders](#orders)
-2. [Comments](#comments)
-3. [Annotations](#annotations)
-
-##Orders
-###1.1 Order import statements
+## 1. Orders
+### 1.1 Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
 
@@ -80,8 +76,7 @@ public class MainActivity extends Activity {
 
 }
 ```
-#Comments
-### 2.1 Comments
+## 2. Comments
 
 Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
 ```java
@@ -141,9 +136,9 @@ You do not need to write Javadoc for trivial get and set methods such as setFoo(
 
 Every method you write, public or otherwise, would benefit from Javadoc. Public methods are part of an API and therefore require Javadoc. Android does not currently enforce a specific style for writing Javadoc comments, but you should follow the instructions How to Write Doc Comments for the Javadoc Tool.
 
-#Annotations
+## 3. Annotations
 
-#### 3.1 Annotations practices
+### 3.1 Annotations practices
 
 According to the Android code style guide, the standard practices for some of the predefined annotations in Java are:
 * `@Deprecated`: The @Deprecated annotation must be used whenever the use of the annotated element is discouraged. If you use the @Deprecated annotation, you must also have a @deprecated Javadoc tag and it should name an alternate implementation. In addition, remember that a @Deprecated method is still supposed to work. If you see old code that has a @deprecated Javadoc tag, please add the @Deprecated annotation. 
@@ -151,7 +146,7 @@ According to the Android code style guide, the standard practices for some of th
 
 * `@SuppressWarnings`: The @SuppressWarnings annotation should only be used under circumstances where it is impossible to eliminate a warning. If a warning passes this "impossible to eliminate" test, the @SuppressWarnings annotation must be used, so as to ensure that all warnings reflect actual problems in the code.
 
-#### 3.2 Annotations style
+### 3.2 Annotations style
 
 __Classes, Methods and Constructors__
 
@@ -173,7 +168,7 @@ __Fields__
 DataManager mDataManager;
 ```
 
-## Use TODO Comments
+## 4. Use TODO Comments
 Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:
 
  > // TODO: Remove this code after the UrlTable2 has been checked in.
@@ -186,9 +181,9 @@ If your TODO is of the form "At a future date do something" make sure that you e
 
 ***
 
-## Use Spaces for Indentation
+## 5. Use Spaces for Indentation
 
-### Blocks
+### 5.1 Blocks
 1.We use four (4) space indents for blocks and never tabs. When in doubt, be consistent with the surrounding code. For example:
 
 ```java
@@ -204,7 +199,7 @@ class MyClass {
     }
 }
 ```
-### Line-wrapping
+### 5.2 Line-wrapping
 **Terminology Note:** When code that might otherwise legally occupy a single line is divided into multiple lines, this activity is called line-wrapping.
 
 **Note:** While the typical reason for line-wrapping is to avoid overflowing the column limit, even code that would in fact fit within the column limit may be line-wrapped at the author's discretion.
@@ -217,7 +212,7 @@ Instrument i =
 ```
 ***
 
-## Limit Line Length
+## 6. Limit Line Length
 Each line of text in your code should be at most 100 characters long. While much discussion has surrounded this rule, the decision remains that 100 characters is the maximum with the following exceptions:
 
 * If a comment line contains an example command or a literal URL longer than 100 characters, that line may be longer than 100 characters for ease of cut and paste.
@@ -226,7 +221,7 @@ Each line of text in your code should be at most 100 characters long. While much
 
 ***
 
-## Statement
+## 7. Statement
 * One statement per line.
 * Each statement is followed by a line break.
 
