@@ -1,3 +1,9 @@
+1. [Orders](#orders)
+2. [Spaces](#spaces)
+3. [Comments](#comments)
+3. [Annotations](#annotations)
+
+#Orders
 ###1.1 Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
@@ -74,8 +80,31 @@ public class MainActivity extends Activity {
 
 }
 ```
+#Spaces
+### 2.1 Use spaces for indentation
 
-### 2.1 Comments
+Use __4 space__ indents for blocks:
+
+```java
+if (x == 1) {
+    x++;
+}
+```
+
+Use __8 space__ indents for line wraps:
+
+```java
+Instrument i =
+        someLongExpression(that, wouldNotFit, on, one, line);
+```
+###2.2 Block indentation: +2 spaces
+
+Each time a new block or block-like construct is opened, the indent increases by two spaces. When the block ends, the indent returns to the previous indent level. The indent level applies to both code and comments throughout the block. 
+###2.3 XML spaces
+One attribute per line, indented by 4 spaces
+
+#Comments
+### 3.1 Comments
 
 Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line) and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
 ```java
@@ -138,7 +167,7 @@ Every method you write, public or otherwise, would benefit from Javadoc. Public 
 
 
 
-### 2.2 Use TODO Comments
+### 3.2 Use TODO Comments
 
 Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. TODOs should include the string TODO in all caps, followed by a colon:
 ```java
@@ -150,29 +179,7 @@ and
 ```
 If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code after all production mixers understand protocol V7.").
 
-### 3.1 Use spaces for indentation
-
-Use __4 space__ indents for blocks:
-
-```java
-if (x == 1) {
-    x++;
-}
-```
-
-Use __8 space__ indents for line wraps:
-
-```java
-Instrument i =
-        someLongExpression(that, wouldNotFit, on, one, line);
-```
-###3.2 Block indentation: +2 spaces
-
-Each time a new block or block-like construct is opened, the indent increases by two spaces. When the block ends, the indent returns to the previous indent level. The indent level applies to both code and comments throughout the block. 
-###3.3 XML spaces
-One attribute per line, indented by 4 spaces
-
-### 4. Annotations
+#Annotations
 
 #### 4.1 Annotations practices
 
