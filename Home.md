@@ -1,4 +1,3 @@
-## 1. Orders
 ###1.1 Order import statements
 
 If you are using an IDE such as Android Studio, you don't have to worry about this because your IDE is already obeying these rules. If not, have a look below.
