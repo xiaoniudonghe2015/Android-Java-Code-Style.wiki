@@ -82,7 +82,14 @@ null
 49
 null
 ```
+字符串模板
 
+无论是Java还是Android开发，我们都会用到字符串拼接，比如进行日志输出等等。在Kotlin中，字符串模板是支持的，我们可以很轻松的完成一个字符串数组的组成
+```java
+val book = Book("Thinking In Java", 59.0f, "Unknown")
+val extraValue = "extra"
+Log.d("MainActivity", "book.name = ${book.name}; book.price=${book.price};extraValue=$extraValue")
+```
 ##  五.为什么会选择 Kotlin，有以下两方面的原因。
 
 ①为了逐渐摆脱专利流氓 Oracle。从去年的转向 OpenJDK，到现在的支持 Kotlin 作为官方语言，某种意义是为了摆脱藉由9行代码敲诈获取天价赔偿的Oracle。
