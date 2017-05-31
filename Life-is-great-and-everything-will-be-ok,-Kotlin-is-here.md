@@ -88,4 +88,3 @@ null
 ①为了逐渐摆脱专利流氓 Oracle。从去年的转向 OpenJDK，到现在的支持 Kotlin 作为官方语言，某种意义是为了摆脱藉由9行代码敲诈获取天价赔偿的Oracle。
 
 ②Kotlin 确实以其实用，高效赢得了海外很多公司和开发者的认可，比如 Square 的 Jake 大神一直在推 Kotlin。Kotlin 在国外至少有将近 2 年的应用生产环境的实践(非JetBrains内部实践应用)。在移动开发中，相比 iOS 程序员，Android 程序员总是很幸运，因为我们有很多优秀好用的工具（Android Studio 等），选用 Kotlin，则是 Google 为开发者提供高效的开发工具的一贯作风。
-http://www.peng-yuan.com/al/20170522/40052.html
