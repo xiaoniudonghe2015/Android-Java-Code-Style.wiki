@@ -7,8 +7,11 @@
 
 ### 3. 实用，高效率。Kotlin 的实用具体表现在
 ①引入Object，便于我们更好的应用单例模式;
+
 ②引入data class, 避免了我们手写getter/setter/toString等方法;
+
 ③引入参数默认值和具名参数，避免了不必要的方法重载;
+
 ④支持扩展方法，让我们可以省去好多必须要的代码;
 
 ### 4. Kotlin引入了 Lambda，Streams API 和函数式编程支持。
