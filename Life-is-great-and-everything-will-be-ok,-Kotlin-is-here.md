@@ -83,8 +83,7 @@ null
 null
 ```
 
-## 四.为什么会选用 Kotlin
-关于 Google 为什么会选择 Kotlin，有以下两方面的原因。
+##  五.为什么会选择 Kotlin，有以下两方面的原因。
 
 ①为了逐渐摆脱专利流氓 Oracle。从去年的转向 OpenJDK，到现在的支持 Kotlin 作为官方语言，某种意义是为了摆脱藉由9行代码敲诈获取天价赔偿的Oracle。
 
