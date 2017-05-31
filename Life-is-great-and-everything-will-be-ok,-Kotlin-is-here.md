@@ -2,7 +2,30 @@
 
 ## 二.Kotlin特点  
 ### 1. 简洁，Kotlin 的代码确实比 Java 更加简洁，比如类型推断，省去结尾的分号等等,比最成熟的竞争者Scala还简单，然而这远不能成为我们改用 Kotlin 的原因。
+```java
+//variables and constants
+var currentVersionCode = 1   //变量当前的版本号，类型Int可以根据值推断出来
+var currentVersionName : String = "1.0" //显式标明类型
+val APPNAME = "droidyue.com" //常量APPNAME 类型(String)可以根据值推断出来
 
+//methods
+fun main(args: Array<String>) {
+    println(args)
+}
+
+// class
+class MainActivity : AppCompatActivity() {
+  
+}
+
+// data class  自动生成getter，setting，hashcode和equals等方法
+data class Book(var name: String, val price: Float, var author: String)
+
+//支持默认参数值，减少方法重载
+fun Context.showToast(message: String, duration:Int = Toast.LENGTH_LONG) {
+    Toast.makeText(this, message, duration).show()
+}
+```
 ### 2. 安全，这是 Kotlin 的一个很重要的特性。Kotlin 是空指针安全的，JetBrains 做了一件很聪明的事情，它们将运行时才能空指针的检测提前到了编译时，主要方式是增加了 Any?这种可为空的类型，使用 Kotlin 之后，我们程序的空指针会得到明显的改善。
 
 ### 3. 实用，高效率。Kotlin 的实用具体表现在
