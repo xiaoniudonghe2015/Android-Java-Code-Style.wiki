@@ -53,6 +53,11 @@ fun Context.showToast(message: String, duration:Int = Toast.LENGTH_LONG) {
     Toast.makeText(this, message, duration).show()
 }
 ```
+Kotlin支持类型推断，没有Java那样的啰嗦。
+另外用var表示变量，val表示常量更加的简洁
+方法也很简单，连function都缩写成了fun
+类的继承和实现很简单，使用:即可
+Kotlin每个句子都不需要加分号(;)
 
 空指针安全
 空指针（NullPointerException或NPE）是我们使用Java开发程序中最常见的崩溃了。因为在Java中我们不得不写很多防御性的代码，比如这样
