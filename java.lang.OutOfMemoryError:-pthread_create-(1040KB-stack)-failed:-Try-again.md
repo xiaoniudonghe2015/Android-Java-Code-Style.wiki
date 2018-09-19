@@ -1,4 +1,4 @@
-1. 错误log:
+##1. 错误log:
 ```java
 java.lang.OutOfMemoryError: pthread_create (1040KB stack) failed: Try again
     	at java.lang.Thread.nativeCreate(Native Method)
@@ -17,7 +17,7 @@ java.lang.OutOfMemoryError: pthread_create (1040KB stack) failed: Try again
     	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:1404)
     	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1199)
 ```
-2. 错位定位在: 
+##2. 错位定位在: 
 ```java
 new Thread(new Runnable() {
                 @Override
@@ -30,12 +30,12 @@ new Thread(new Runnable() {
                 }
 }).start();
 ```
-3. 错误分析:错误发生在推荐位下载图片创建线程时
+##3. 错误分析:错误发生在推荐位下载图片创建线程时
 
 /proc/sys/kernel/threads-max,规定了每个进程创建线程数目的上限.
 对于32位的系统，当进程的逻辑地址空间不够的时候也会产生OOM,每个线程通常需要mapp 1MB左右的stack空间（stack大小可以自行设置），32为系统进程逻辑地址4GB，用户空间少于3GB。逻辑地址空间不够（已用逻辑空间地址可以查看/proc/pid/status中的VmPeak/VmSize记录).线程数受限导致创建线程时clone failed导致了OOM
 
-4. 解决
+##4. 解决
 
 使用Glide的方式加载推荐位图片
 
