@@ -7,18 +7,22 @@ NotificationListenerService 是在 Android 4.3 （API 18）时被加入的，作
 首先创建一个 MyNotificationListenerService 继承 NotificationListenerService 。然后在 AndroidManifest.xml 中进行声明相关权限和 <intent-filter> ：
 ```java
  <service android:name=".MyNotificationListenerService"
-                 android:label="@string/app_name"
-                 android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
+          android:label="@string/app_name"
+          android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+          <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
+          </intent-filter>
+</service>
 ```
 
 然后一般会重写下面这三个方法：
+
 **onNotificationPosted**(StatusBarNotification sbn) ：当有新通知到来时会回调；
+
 **onNotificationRemoved**(StatusBarNotification sbn) ：当有通知移除时会回调；
+
 **onListenerConnected **：当 NotificationListenerService 是可用的并且和通知管理器连接成功时回调。
+
 ```java
 public class MyNotificationListenerService extends NotificationListenerService {
     @Override
