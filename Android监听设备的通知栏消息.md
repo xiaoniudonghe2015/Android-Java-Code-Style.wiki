@@ -21,7 +21,7 @@ NotificationListenerService 是在 Android 4.3 （API 18）时被加入的，作
 
 **onNotificationRemoved**(StatusBarNotification sbn) ：当有通知移除时会回调；
 
-**onListenerConnected **：当 NotificationListenerService 是可用的并且和通知管理器连接成功时回调。
+**onListenerConnected**：当 NotificationListenerService 是可用的并且和通知管理器连接成功时回调。
 
 ```java
 public class MyNotificationListenerService extends NotificationListenerService {
@@ -79,9 +79,9 @@ public void openNotificationListenSettings() {
 ```
 
 ## AccessibilityService的使用
-AccessibilityService 支持的事件监听类型中有 TYPE_NOTIFICATION_STATE_CHANGED ，该事件类型就是用来监听通知栏消息状态改变的.
+AccessibilityService 支持的事件监听类型中有 **TYPE_NOTIFICATION_STATE_CHANGED** ，该事件类型就是用来监听通知栏消息状态改变的.
 讲完了 NotificationListenerService 之后，按照前面说的那样，在 API < 18 的时候使用 AccessibilityService 。
-同样，创建一个 WeChatAccessibilityService ，并且在 AndroidManifest.xml 中进行声明：
+同样，创建一个 MyAccessibilityService ，并且在 AndroidManifest.xml 中进行声明：
 ```java
 <service
             android:name=".MyAccessibilityService"
@@ -128,11 +128,15 @@ public class MyAccessibilityService extends AccessibilityService {
 ```
 
 
-accessibilityEventTypes:表示该服务对界面中的哪些变化感兴趣,即哪些事件通知,比如窗口打开,滑动,焦点变化,长按等.具体的值可以在AccessibilityEvent类中查到,如typeAllMask表示接受所有的事件通知.
-accessibilityFeedbackType:表示反馈方式,比如是语音播放,还是震动
-canRetrieveWindowContent:表示该服务能否访问活动窗口中的内容.也就是如果你希望在服务中获取窗体内容的化,则需要设置其值为true.
-notificationTimeout:接受事件的时间间隔,通常将其设置为100即可.
-packageNames:表示对该服务是用来监听哪个包的产生的事件
+**accessibilityEventTypes**:表示该服务对界面中的哪些变化感兴趣,即哪些事件通知,比如窗口打开,滑动,焦点变化,长按等.具体的值可以在AccessibilityEvent类中查到,如typeAllMask表示接受所有的事件通知.
+
+**accessibilityFeedbackType**:表示反馈方式,比如是语音播放,还是震动
+
+**canRetrieveWindowContent**:表示该服务能否访问活动窗口中的内容.也就是如果你希望在服务中获取窗体内容的化,则需要设置其值为true.
+
+**notificationTimeout**:接受事件的时间间隔,通常将其设置为100即可.
+
+**packageNames**:表示对该服务是用来监听哪个包的产生的事件
 
 
 另外，在Android 6.0之后，也就是api23之后，官方在NotificationManager中添加了这一方法getActiveNotifications（），我们可以使用NotificationManager直接调用该方法来获取通知状态
