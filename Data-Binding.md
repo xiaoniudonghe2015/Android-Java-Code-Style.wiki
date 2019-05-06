@@ -454,23 +454,31 @@ public void change(Editable s) {
 ### 新方式 - @=
 现在可以直接使用@=（而不是@）来进行双向绑定了，使用起来十分简单
 ```java
-<EditText
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:inputType="textNoSuggestions"
-    android:text="@={model.name}"/>
+<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textNoSuggestions"
+            android:text="@={model.name}"/>
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"
+            android:text="@={model.password}"/>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{@string/welcome(model.name)}"/>
+
+    </LinearLayout>
 ```
 这样，我们对这个EditText的输入，就会自动set到对应model的name字段上。
-我们也可以使用InverseBindingMethod做到一样的效果:
-```java
-@InverseBindingMethods({
-    @InverseBindingMethod(
-    type=android.widget.TextView.class,
-    attribute=“android:text”,
-    method=“getText”,                   // 默认会根据attribute name获取get
-    event=“android:textAttrChanged”)})  // 默认根据attribute增加AttrChanged
-```
-data binding通过textAttrChanged的event找到setTextWatcher方法，而setTextWatcher通知InverseBindingListener的onChange方法，onChange方法则使用找到的get和set方法去进行检查和更新。
 
 ## 表达式链
 ### 重复的表达式
