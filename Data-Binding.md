@@ -238,6 +238,7 @@ android:text="@{@string/nameFormat(firstName, lastName)}"
 ```
 ### 避免空指针
 data binding会自动帮助我们进行空指针的避免，比如说@{employee.firstName}，如果employee是null的话，employee.firstName则会被赋默认值（null）。int的话，则是0。
+
 需要注意的是数组的越界，毕竟这儿是xml而不是java，没地方让你去判断size的。
 
 ### include
