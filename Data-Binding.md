@@ -500,29 +500,6 @@ public void change(Editable s) {
 ```
 data binding通过textAttrChanged的event找到setTextWatcher方法，而setTextWatcher通知InverseBindingListener的onChange方法，onChange方法则使用找到的get和set方法去进行检查和更新。
 
-### 解决死循环
-如果仔细想想双向绑定的逻辑，用户输入导致实例事件发生，更新了实例的属性，实例的属性改变又会触发这个View的notify，从而变成了一个不断互相触发刷新的死循环。
-为了解决死循环，我们需要做一个简单的检查，在上面的setText方法我们可以看到，如果两次的text没有改变，则会直接return，这样就杜绝了无限循环调用的可能。在自己做自定义双向绑定的时候，需要注意这点。
-目前双向绑定仅支持如text，checked，year，month，hour，rating，progress等绑定。
-
-### 属性改变监听
-如果除了更新Observable，我们还想做一些其他事情怎么办？比如根据输入内容更新标志位？
-我们可以直接使用observable上的addOnPropertyChangedCallback方法:
-```java
-mModel.addOnPropertyChangedCallback(new Observable.OnPropertyChangedCallback() {
-    @Override
-    public void onPropertyChanged(Observable observable, int i) {
-        if (i == BR.name) {
-            Toast.makeText(TwoWayActivity.this, "name changed",
-                    Toast.LENGTH_SHORT).show();
-        } else if (i == BR.password) {
-            Toast.makeText(TwoWayActivity.this, "password changed",
-                    Toast.LENGTH_SHORT).show();
-        }
-    }
-});
-```
-
 ## 表达式链
 ### 重复的表达式
 ```java
