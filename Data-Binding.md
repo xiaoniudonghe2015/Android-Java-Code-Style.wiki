@@ -189,20 +189,35 @@ findViewById需要遍历整个viewgroup，而现在只需要做一次就可以�
 ## 进阶用法
 ### 表达式
 算术 + - / * %
+
 字符串合并 +
+
 逻辑 && ||
+
 二元 & | ^
+
 一元 + - ! ~
+
 移位 >> >>> <<
+
 比较 == > < >= <=
+
 Instanceof
+
 Grouping ()
+
 文字 - character, String, numeric, null
+
 Cast
+
 方法调用
+
 Field 访问
+
 Array 访问 []
+
 三元 ?:
+
 尚且不支持this, super, new, 以及显示的泛型调用。
 值得一提的是还有空合并运算符，如
 ```java
