@@ -348,19 +348,6 @@ user.add(17);
 ```
 layout中直接通过数字下标进行访问。
 
-### 动态变量
-
-有时候，我们并不知道具体生成的binding类是什么。比如在RecyclerView中，可能有多种ViewHolder，而我们拿到的holder只是一个基类（这个基类具体怎么写下篇中会提到），这时候，我们可以在这些item的layout中都定义名字同样的variable，比如item，然后直接调用setVariable：
-```java
-public void onBindViewHolder(BindingHolder holder, int position) {
-   final T item = mItems.get(position);
-   holder.getBinding().setVariable(BR.item, item);
-   holder.getBinding().executePendingBindings();
-}
-```
-executePendingBindings会强制立即刷新绑定的改变。
-
-
 --------------------------------------------------------------------------------------------------------------
 
 
@@ -386,6 +373,15 @@ public class BindingViewHolder<T extends ViewDataBinding> extends RecyclerView.V
     }
 }
 ```
+
+```java
+public void onBindViewHolder(BindingHolder holder, int position) {
+   final T item = mItems.get(position);
+   holder.getBinding().setVariable(BR.item, item);
+   holder.getBinding().executePendingBindings();
+}
+```
+executePendingBindings会强制立即刷新绑定的改变。
 Adapter可以直接使用该ViewHolder，或者再继承该ViewHolder，T使用具体Item的Binding类（以便直接访问内部的View）。至于Listener，可以在onBindViewHolder中进行绑定，做法类似于普通View。
 由于同一个adapter未必只有一种ViewHolder，可能有好几种View type，所以在onBindViewHolder中，我们只能获取基类的ViewHolder类型，也就是BindingViewHolder，所以无法去做具体的set操作，如setEmployee。这时候就可以使用setVariable接口，然后通过BR来指定variable的name。
 又比如我们可能有多重view type对应的xml，可以将对应的variable name全都写为item，这样可以避免强制转换Binding类去做set操作。类似地，监听器也能都统一取名为listener或者presenter。
