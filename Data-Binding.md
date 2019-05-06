@@ -6,7 +6,9 @@ Data Binding可以提升开发效率（节省很多以往需要手写的java代�
 
 ## 用途
 去掉Activities & Fragments内的大部分UI代码（setOnClickListener, setText, findViewById, etc.)
+
 XML变成UI的唯一真实来源
+
 减少定义view id的主要用途（数据绑定直接发生在xml）
 
 ## 优势
