@@ -176,10 +176,15 @@ public class Presenter {
 
 ## 性能
 0反射
+
 findViewById需要遍历整个viewgroup，而现在只需要做一次就可以初始化所有需要的view
+
 使用位标记来检验更新（dirtyFlags）
+
 数据改变在下一次批量更新才会触发操作
+
 表达式缓存，同一次刷新中不会重复计算
+
 
 ## 进阶用法
 ### 表达式
