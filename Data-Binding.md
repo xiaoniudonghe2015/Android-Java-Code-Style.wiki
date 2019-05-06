@@ -390,8 +390,9 @@ App中经常用到列表展示，Data Binding在列表中一样可以扮演重�
 ### RecyclerView
 过去我们往往会使用ListView、GridView、或者GitHub上一些自定义的View来做瀑布流。自从RecyclerView出现后，我们有了新选择，只需要使用LayoutManager就可以。RecyclerView内置的垃圾回收，ViewHolder、ItemDecoration装饰器机制都让我们可以毫不犹豫地替换掉原来的ListView和GridView。
 
-Generic Binding
+### Generic Binding
 我们只需要定义一个基类ViewHolder，就可以方便地使用上Data Binding:
+```java
 public class BindingViewHolder<T extends ViewDataBinding> extends RecyclerView.ViewHolder {
 
     protected final T mBinding;
@@ -405,10 +406,11 @@ public class BindingViewHolder<T extends ViewDataBinding> extends RecyclerView.V
         return mBinding;
     }
 }
-
-Adapter可以直接使用该ViewHolder，或者再继承该ViewHolder，T使用具体Item的Binding类（以便直接访问内部的View）。至于Listener，可以在onBindViewHolder中进行绑定，做法类似于普通View，不做赘述。
+```
+Adapter可以直接使用该ViewHolder，或者再继承该ViewHolder，T使用具体Item的Binding类（以便直接访问内部的View）。至于Listener，可以在onBindViewHolder中进行绑定，做法类似于普通View。
 由于同一个adapter未必只有一种ViewHolder，可能有好几种View type，所以在onBindViewHolder中，我们只能获取基类的ViewHolder类型，也就是BindingViewHolder，所以无法去做具体的set操作，如setEmployee。这时候就可以使用setVariable接口，然后通过BR来指定variable的name。
 又比如我们可能有多重view type对应的xml，可以将对应的variable name全都写为item，这样可以避免强制转换Binding类去做set操作。类似地，监听器也能都统一取名为listener或者presenter。
+
 开源方案及其局限性
 evant / binding-collection-adapter
 radzio / android-data-binding-recyclerview
@@ -416,10 +418,12 @@ radzio / android-data-binding-recyclerview
 前者可以直接在layout的RV上，设置对应的items和itemView进去，也支持多种view type，还能直接设定对应的LayoutManager。
 后者类似地，提供了xml中直接绑定RV的items和itemView的功能。
 相比来说前者的功能更强大一些。但这些开源库对应地都丧失了灵活性，ViewModel需要遵循规范，事件的绑定也比较死板，不如自己继承Adapter来得强大。唯一的好处也就是可以少写点代码了。
-自定义属性
+
+## 自定义属性
 默认的android命名空间下，我们会发现并不是所有的属性都能直接通过data binding进行设置，比如margin，padding，还有自定义View的各种属性。
 遇到这些属性，我们就需要自己去定义它们的绑定方法。
-Setter
+
+## Setter
 就像Data Binding会自动去查找get方法一下，在遇到属性绑定的时候，它也会去自动寻找对应的set方法。
 拿DrawerLayout举一个例子:
 <android.support.v4.widget.DrawerLayout
