@@ -57,6 +57,13 @@ view的生成规则类似，只是由于是类变量，首字母不是大写，�
 ## 基础用法
 ### 生成Binding实例
 所有Binding实例的生成都可以通过DataBindingUtil进行，方法名与该view的原inflate方法一致，如activity仍然为setContentView，只是增加了参数因为需要获得activity。
+```java
+ @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        ActivityDemoBinding binding = DataBindingUtil.setContentView(this, R.layout.activity_demo);
+    }
+```
 ### 去除findViewById
 使用了Data Binding后，我们再也不需要findViewById，因为一切有id的view，都已经在Binding类中被初始化完成了，只需要直接通过binding实例访问即可。
 ### 变量绑定
