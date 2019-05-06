@@ -173,58 +173,7 @@ public class Presenter {
     }
 }
 ```
-## Data Binding原理
-### 狭义原理
-狭义上，我们可以直接通过调用的接口以及生成的一些类，来观察其工作原理。
-作为切入口，我们来看看DataBindingUtil的接口:
-```java
-public static <T extends ViewDataBinding> T setContentView(Activity activity, int layoutId,
-        DataBindingComponent bindingComponent) {
-    activity.setContentView(layoutId);
-    View decorView = activity.getWindow().getDecorView();
-    ViewGroup contentView = (ViewGroup) decorView.findViewById(android.R.id.content);
-    return bindToAddedViews(bindingComponent, contentView, 0, layoutId);
-}
-private static <T extends ViewDataBinding> T bindToAddedViews(DataBindingComponent component,
-        ViewGroup parent, int startChildren, int layoutId) {
-    final int endChildren = parent.getChildCount();
-    final int childrenAdded = endChildren - startChildren;
-    if (childrenAdded == 1) {
-        final View childView = parent.getChildAt(endChildren - 1);
-        return bind(component, childView, layoutId);
-    } else {
-        final View[] children = new View[childrenAdded];
-        for (int i = 0; i < childrenAdded; i++) {
-            children[i] = parent.getChildAt(i + startChildren);
-        }
-        return bind(component, children, layoutId);
-    }
-}
-```
-可以看到，然后会跑到具体Binding类中:
-```java
-public ItemFeedRecommendUserBinding(android.databinding.DataBindingComponent bindingComponent, View root) {
-    super(bindingComponent, root, 9);
-    final Object[] bindings = mapBindings(bindingComponent, root, 5, sIncludes, sViewsWithIds);
-    this.mboundView0 = (android.widget.LinearLayout) bindings[0];
-    this.mboundView0.setTag(null);
-    this.recommendUserFirst = (com.amokie.stay.databinding.IncludeRecommendUserBinding) bindings[1];
-    this.recommendUserFourth = (com.amokie.stay.databinding.IncludeRecommendUserBinding) bindings[4];
-    this.recommendUserSecond = (com.amokie.stay.databinding.IncludeRecommendUserBinding) bindings[2];
-    this.recommendUserThird = (com.amokie.stay.databinding.IncludeRecommendUserBinding) bindings[3];
-    setRootTag(root);
-    // listeners
-    invalidateAll();
-}
-```
-可以看到所有view是一次完成的初始化，比起一个个进行findViewById，显然这样一次性会更快。
-除了view的初始化，在executeBindings中，会通过mDirtyFlags去判断各个field是否需要更新，而其置位则通过各个set函数去更新。
-### 流程原理
-data binding
-处理layout文件 -> 变为没有data binding的layout文件
-解析表达式 -> 确保表达式语法正确
-解析依赖 -> user.isAdmin, isAdmin是field还是method…
-Setter -> 如visibility
+
 ## 性能
 0反射
 findViewById需要遍历整个viewgroup，而现在只需要做一次就可以初始化所有需要的view
