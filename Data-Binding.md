@@ -779,5 +779,4 @@ callback绑定只做事件传递，NO业务逻辑，比如转账
 ### Level 5 - 双向绑定
 运用双向绑定来简化表单的逻辑，将form data变成ObservableField。这样我们还可以在xml做一些酷炫的事情，比如button仅在所有field非空才为enabled（而过去要做到这个得加上好几个EditText的OnTextChange监听）。
 
-
-
+Demo源码:https://github.com/markzhai/DataBindingSample.git
