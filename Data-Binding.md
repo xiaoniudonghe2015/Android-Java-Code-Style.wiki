@@ -102,7 +102,9 @@ binding.setVariable(BR.employee, employee);
 严格意义上来说，事件绑定也是一种变量绑定。我们可以在xml中直接绑定
 
 **android:onClick**
+
 **android:onLongClick**
+
 **android:onTextChanged**
     …
 
@@ -377,7 +379,14 @@ public class BindingViewHolder<T extends ViewDataBinding> extends RecyclerView.V
     }
 }
 ```
-
+```java
+ @Override
+    public BindingViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        ViewDataBinding binding = DataBindingUtil.inflate(mLayoutInflater,
+                    R.layout.item_employee, parent, false);
+        return new BindingViewHolder(binding);
+    }
+```
 ```java
 public void onBindViewHolder(BindingHolder holder, int position) {
    final T item = mItems.get(position);
@@ -387,8 +396,6 @@ public void onBindViewHolder(BindingHolder holder, int position) {
 ```
 executePendingBindings会强制立即刷新绑定的改变。
 Adapter可以直接使用该ViewHolder，或者再继承该ViewHolder，T使用具体Item的Binding类（以便直接访问内部的View）。至于Listener，可以在onBindViewHolder中进行绑定，做法类似于普通View。
-由于同一个adapter未必只有一种ViewHolder，可能有好几种View type，所以在onBindViewHolder中，我们只能获取基类的ViewHolder类型，也就是BindingViewHolder，所以无法去做具体的set操作，如setEmployee。这时候就可以使用setVariable接口，然后通过BR来指定variable的name。
-又比如我们可能有多重view type对应的xml，可以将对应的variable name全都写为item，这样可以避免强制转换Binding类去做set操作。类似地，监听器也能都统一取名为listener或者presenter。
 
 ## Setter
 就像Data Binding会自动去查找get方法一下，在遇到属性绑定的时候，它也会去自动寻找对应的set方法。
@@ -416,33 +423,8 @@ public void setUrl(String url) {
 ```
 这般，就能直接在xml中去绑定图片的url。这样是不是会比较麻烦呢，而且有一些系统的View，难道还要继承它们然后用自己实现的类？其实不然，我们还有其他方法可以做到自定义属性绑定。
 
-## BindingMethods
-如果View本身就支持这种属性的set，只是xml中的属性名字和java代码中的方法名不相同呢？难道就为了这个，我们还得去继承View，使代码产生冗余？
-当然没有这么笨，这时候我们可以使用BindingMethods注释。
-android:tint是给ImageView加上着色的属性，可以在不换图的前提下改变图标的颜色。如果我们直接对android:tint使用data binding，由于会去查找setTint方法，而该方法不存在，则会编译出错。而实际对应的方法，应该是setImageTintList。
-这时候我们就可以使用BindingMethod指定属性的绑定方法：
-```java
-@BindingMethods({
-       @BindingMethod(type = “android.widget.ImageView”,
-                      attribute = “android:tint”,
-                      method = “setImageTintList”),
-})
-```
-我们也可以称BindingMethod为Setter重命名。
-
 ## BindingAdapter
 如果没有对应的set方法，或者方法签名不同怎么办？BindingAdapter注释可以帮我们来做这个。
-比如View的android:paddingLeft属性，是没有对应的直接进行设置的方法的，只有setPadding(left, top, right, bottom)，而我们又不可能为了使用Data Binding去继承修改这种基础的View（即便修改了，还有一堆继承它的View呢）。又比如那些margin，需要修改必须拿到LayoutParams，这些都无法通过简单的set方法去做。
-这时候我们可以使用BindingAdapter定义一个静态方法:
-```java
-@BindingAdapter("android:paddingLeft")
-public static void setPaddingLeft(View view, int padding) {
-    view.setPadding(padding,
-                    view.getPaddingTop(),
-                    view.getPaddingRight(),
-                    view.getPaddingBottom());
-}
-```
 事实上这个Adapter已经由Data Binding实现好了，可以在android.databinding.adapters.ViewBindingAdapter看到有很多定义好的适配器，还有BindingMethod。如果需要自己再写点什么，仿照这些来写就好了。
 我们还可以进行多属性绑定，比如
 ```java
@@ -453,20 +435,6 @@ public static void loadImage(ImageView view, String url, Drawable error) {
 ```
 来使用Picasso读取图片到ImageView。
 
-## BindingConversion
-有时候我们想在xml中绑定的属性，未必是最后的set方法需要的，比如我们想用color（int），但是view需要Drawable，比如我们想用String，而view需要的是Url。这时候我们就可以使用BindingConversion:
-```java
-<View
-    android:background=“@{isError ? @color/red : @color/white}”
-    android:layout_width=“wrap_content”
-    android:layout_height=“wrap_content”/>
-```
-```java
-@BindingConversion
-    public static ColorDrawable convertColorToDrawable(int color) {
-        return new ColorDrawable(color);
-}
-```
 ## 双向绑定
 ### 自定义Listener
 过去，我们需要自己定义Listener来做双向绑定:
@@ -553,13 +521,18 @@ binding.addOnRebindCallback(new OnRebindCallback() {
 ### 学习建议
 
 尽量在项目中进行尝试，只有在不断碰到业务的需求时，才会在真正的场景下使用并发现Data Binding的强大之处。
+
 摸索xml和java的界限，不要以为Data Binding是万能的，而想尽办法把逻辑写在xml中，如果你的同事没法一眼看出这个表达式是做什么的，那可能它就应该放在Java代码中，以ViewModel的形式去承担部分逻辑。
+
 Lambda表达式/测试时注入等Data Binding的高级功能也可以自己多试试，尤其是注入，相当强大。
 
 ### 使用建议
 对新项目，不要犹豫，直接上。
+
 对于老的项目，可以替换ButterKnife这种库，从findViewById开始改造，逐渐替换老代码。
+
 callback绑定只做事件传递，NO业务逻辑，比如转账
+
 保持表达式简单（不要做过于复杂的字符串、函数调用操作）
 
 对于老项目，可以进行以下的逐步替换:
