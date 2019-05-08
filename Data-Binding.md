@@ -92,6 +92,41 @@ view的生成规则类似，只是由于是类变量，首字母不是大写，�
         android:layout_marginLeft="5dp"/>
 </LinearLayout>
 ```
+```java
+public class Employee {
+
+    private String mLastName;
+    private String mFirstName;
+
+    public Employee(String lastName, String firstName) {
+        mLastName = lastName;
+        mFirstName = firstName;
+    }
+
+    public Employee(String lastName, String firstName, boolean fired) {
+        mLastName = lastName;
+        mFirstName = firstName;
+    }
+
+    @Bindable
+    public String getLastName() {
+        return mLastName;
+    }
+
+    public void setLastName(String lastName) {
+        mLastName = lastName;
+    }
+
+    @Bindable
+    public String getFirstName() {
+        return mFirstName;
+    }
+
+    public void setFirstName(String firstName) {
+        mFirstName = firstName;
+    }
+}
+```
 然后我们就可以在java代码中使用
 ```java
 binding.setEmployee(employee);
