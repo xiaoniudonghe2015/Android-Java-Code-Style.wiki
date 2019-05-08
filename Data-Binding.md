@@ -454,7 +454,19 @@ public void change(Editable s) {
 ### 新方式 - @=
 现在可以直接使用@=（而不是@）来进行双向绑定了，使用起来十分简单
 ```java
-<LinearLayout
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    >
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.github.markzhai.sample.FormModel"/>
+    </data>
+
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
@@ -477,6 +489,7 @@ public void change(Editable s) {
             android:text="@{@string/welcome(model.name)}"/>
 
     </LinearLayout>
+</layout>
 ```
 这样，我们对这个EditText的输入，就会自动set到对应model的name字段上。
 
