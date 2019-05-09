@@ -144,6 +144,7 @@ binding.setVariable(BR.employee, employee);
     …
 
 ### 方法引用
+不可以通过对象.变量.方法调用
 通常会在java代码中定义一个名为Handler或者Presenter的类，然后set进来，方法签名需和对应listener方法一致。
 ```java
 <layout
