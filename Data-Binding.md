@@ -69,7 +69,7 @@ view的生成规则类似，只是由于是类变量，首字母不是大写，�
     }
 ```
 ### 去除findViewById
-使用了Data Binding后，我们再也不需要findViewById，因为一切有id的view，都已经在Binding类中被初始化完成了，只需要直接通过binding实例访问即可。
+使用了Data Binding后，我们再也不需要findViewById，因为一切有设置id的view，都已经在Binding类中被初始化完成了，只需要直接通过binding实例访问即可。没有设置id的view不会出现Binding类中,根布局除外.
 ### 变量绑定
 使用data标签，我们就可以在xml中申明变量，在其中使用该变量的field，并通过binding实例set进来。
 如:
