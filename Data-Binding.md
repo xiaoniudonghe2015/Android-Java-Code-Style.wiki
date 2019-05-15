@@ -516,6 +516,39 @@ public void change(Editable s) {
     </LinearLayout>
 </layout>
 ```
+
+```java
+public class FormModel extends BaseObservable {
+
+    private String mName;
+    private String mPassword;
+
+    public FormModel(String name, String password) {
+        mName = name;
+        mPassword = password;
+    }
+
+    @Bindable
+    public String getName() {
+        return mName;
+    }
+
+    public void setName(String name) {
+        mName = name;
+        notifyPropertyChanged(com.github.markzhai.sample.BR.name);
+    }
+
+    @Bindable
+    public String getPassword() {
+        return mPassword;
+    }
+
+    public void setPassword(String password) {
+        mPassword = password;
+        notifyPropertyChanged(com.github.markzhai.sample.BR.password);
+    }
+}
+```
 这样，我们对这个EditText的输入，就会自动set到对应model的name字段上。
 
 ## 表达式链
