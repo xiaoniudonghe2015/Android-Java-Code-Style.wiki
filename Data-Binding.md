@@ -448,6 +448,16 @@ public static void loadImage(ImageView view, String url, Drawable error) {
    Picasso.with(view.getContext()).load(url).error(error).into(view);
 }
 ```
+
+```java
+ <ImageView
+            android:id="@+id/avatar"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:visibility="@{employee.isFired ? View.INVISIBLE : View.VISIBLE}"
+            app:imageUrl="@{employee.avatar}"
+            app:placeholder="@{@drawable/default_avatar}"/>
+```
 来使用Picasso读取图片到ImageView。
 
 ## 双向绑定
