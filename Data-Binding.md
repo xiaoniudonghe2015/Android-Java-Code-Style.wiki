@@ -596,14 +596,6 @@ binding.addOnRebindCallback(new OnRebindCallback() {
 ```
 这样，当我们的view发生改变，比如visibility变化的时候，就能看到一些transition动画。
 
-## 学习和使用建议
-### 学习建议
-
-尽量在项目中进行尝试，只有在不断碰到业务的需求时，才会在真正的场景下使用并发现Data Binding的强大之处。
-
-摸索xml和java的界限，不要以为Data Binding是万能的，而想尽办法把逻辑写在xml中，如果你的同事没法一眼看出这个表达式是做什么的，那可能它就应该放在Java代码中，以ViewModel的形式去承担部分逻辑。
-
-Lambda表达式/测试时注入等Data Binding的高级功能也可以自己多试试，尤其是注入，相当强大。
 
 ### 使用建议
 对新项目，不要犹豫，直接上。
