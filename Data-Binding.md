@@ -290,27 +290,6 @@ data binding会自动帮助我们进行空指针的避免，比如说@{employee.
 对于include的布局，使用方法类似，不过需要在里面绑定两次，外面include该布局的layout使用bind:user给set进去。
 这里需要注意的一点是，被include的布局必须顶层是一个ViewGroup，目前Data Binding的实现，如果该布局顶层是一个View，而不是ViewGroup的话，binding的下标会冲突（被覆盖），从而产生一些预料外的结果。
 
-### ViewStubs
-ViewStub比较特殊，在被实际inflate前是不可见的，所以使用了特殊的方案，用了final的ViewStubProxy来代表它，并监听了ViewStub.OnInflateListener:
-```java
-private OnInflateListener mProxyListener = new OnInflateListener() {
-    @Override
-    public void onInflate(ViewStub stub, View inflated) {
-        mRoot = inflated;
-        mViewDataBinding = DataBindingUtil.bind(mContainingBinding.mBindingComponent,
-                inflated, stub.getLayoutResource());
-        mViewStub = null;
-        if (mOnInflateListener != null) {
-            mOnInflateListener.onInflate(stub, inflated);
-            mOnInflateListener = null;
-        }
-        mContainingBinding.invalidateAll();
-        mContainingBinding.forceExecuteBindings();
-    }
-};
-```
-在onInflate的时候才会进行真正的初始化。
-
 ### Observable
 一个纯净的Java ViewModel类被更新后，并不会让UI去更新。而数据绑定后，我们当然会希望数据变更后UI会即时刷新，Observable就是为此而生的概念。
 BaseObservable
