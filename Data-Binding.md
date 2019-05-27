@@ -292,7 +292,6 @@ data binding会自动帮助我们进行空指针的避免，比如说@{employee.
 
 ### Observable
 一个纯净的Java ViewModel类被更新后，并不会让UI去更新。而数据绑定后，我们当然会希望数据变更后UI会即时刷新，Observable就是为此而生的概念。
-BaseObservable
 类继承BaseObservable:
 ```java
 private static class User extends BaseObservable {
