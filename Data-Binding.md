@@ -338,26 +338,42 @@ int age = user.age.get();
 ### Observable Collections
 有一些应用使用更动态的结构来保存数据，这时候我们会希望使用Map来存储数据结构。Observable提供了ObservableArrayMap:
 ```java
-ObservableArrayMap<String, Object> user = new ObservableArrayMap<>();
-user.put("firstName", "Google");
-user.put("lastName", "Inc.");
-user.put("age", 17);
+public class Employee extends BaseObservable {
+    public ObservableArrayMap<String, String> user = new ObservableArrayMap<>();
+
+    public Employee() {
+        user.put("hello", "world");
+        user.put("hi", "world");
+        user.put("yo", "world");
+    }
+}
+
 ```
 而在xml中，我们可以直接通过下标key访问它们：
 ```java
-<data>
-    <import type="android.databinding.ObservableMap"/>
-    <variable name="user" type="ObservableMap&lt;String, Object>"/>
-</data>
+ <data>
+        <variable
+            name="employee"
+            type="com.github.markzhai.sample.Employee"/>
+    </data>
 …
 <TextView
-   android:text='@{user["lastName"]}'
-   android:layout_width="wrap_content"
-   android:layout_height="wrap_content"/>
-<TextView
-   android:text='@{String.valueOf(1 + (Integer)user["age"])}'
-   android:layout_width="wrap_content"
-   android:layout_height="wrap_content"/>
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text='@{employee.user["hello"]}'/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text='@{employee.user["hi"]}'/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text='@{employee.user["yo"]}'/>
 ```
 当我们不想定义key的时候，可以使用ObservableArrayList:
 ```java
