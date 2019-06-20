@@ -72,7 +72,7 @@
 将Lottie版本升级到2.7.0
 
 
-## 1.5startForeground中Notification，必须create channel
+## 1.5startForeground中Notification，invalid channel
 ```java
 android.app.RemoteServiceException: Bad notification for startForeground: java.lang.RuntimeException: invalid channel for service notification: Notification(channel=main_service pri=-2 contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 category=service vis=PRIVATE)
                                                        at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2082)
