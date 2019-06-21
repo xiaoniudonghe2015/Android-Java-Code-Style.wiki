@@ -83,6 +83,26 @@ android.app.RemoteServiceException: Bad notification for startForeground: java.l
                                                        at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:524)
                                                        at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:958)
 ```
+解决办法：使用同一个Notification，点击打开主界面
+```java
+ @RequiresApi(api = Build.VERSION_CODES.O)
+    public static Notification createMainNotification(Context context){
+        NotificationChannel chan = new NotificationChannel("aaa",
+                context.getResources().getString(R.string.app_name), NotificationManager.IMPORTANCE_DEFAULT);
+        NotificationManager service = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        service.createNotificationChannel(chan);
+        Intent intent = new Intent(context, MessageMainContainer.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, 1, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        return new NotificationCompat.Builder(context, "aaa")
+                .setContentTitle(context.getResources().getString(R.string.app_is_running, context.getResources().getString(R.string.app_label)))
+                .setContentText(context.getResources().getString(R.string.tap_for_more))
+                .setSmallIcon(R.drawable.stat_notify_sms)
+                .setContentIntent(pendingIntent)
+                .setOngoing(true).setPriority(Notification.PRIORITY_MIN)
+                .setCategory(NotificationCompat.CATEGORY_SERVICE).build();
+    }
+```
 ## 1.6Apache HTTP 客户端弃用
 错误log：
 ```java
