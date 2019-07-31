@@ -124,3 +124,46 @@ android.app.RemoteServiceException: Bad notification for startForeground: java.l
 ***
 
 ***
+
+## Messenger/Messenger pro
+### 1.需要添加
+```java
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+```
+
+### 2.透明Activity，设置屏幕方向的话，在8.0会crash
+firebase推送升级，新闻弹窗
+结果页弹窗
+通话助手引导页弹窗
+
+### 3.前台服务的话，没有显示Notification，现在需要显示Notification
+
+
+## Getinsta
+### 1.需要添加
+```java
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+```
+
+### 2.透明Activity，设置屏幕方向的话，在8.0会crash
+提示升级弹窗
+
+### 3.前台服务的话，没有显示Notification，现在需要显示Notification
+
+
+
+## Sms/Sms pro
+### 1.需要添加
+```java
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+```
+### 2.透明Activity，设置屏幕方向的话，在8.0会crash
+结果页弹窗
+通话助手引导页弹窗
+备份达到上限提示弹窗
+
+### 3.Apache HTTP 客户端弃用
+
+### 4.HTTP请求失败
+
+### 5.前台服务的话，没有显示Notification，现在需要显示Notification
