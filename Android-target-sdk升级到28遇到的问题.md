@@ -125,7 +125,7 @@ android.app.RemoteServiceException: Bad notification for startForeground: java.l
 
 ***
 
-## Messenger/Messenger pro
+## Messenger/Messenger pro/Messenger2020
 ### 1.需要添加
 ```java
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
@@ -152,7 +152,7 @@ firebase推送升级，新闻弹窗
 
 
 
-## Sms/Sms pro
+## Sms/Sms pro/Sms2020
 ### 1.需要添加
 ```java
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
