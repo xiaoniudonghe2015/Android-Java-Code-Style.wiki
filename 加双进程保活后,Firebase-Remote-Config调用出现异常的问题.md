@@ -1,4 +1,4 @@
-## 1.Log
+## 1.错误Log
 ```java
 Caused by: java.lang.IllegalStateException:
       at com.google.firebase.FirebaseApp.getInstance (FirebaseApp.java)
