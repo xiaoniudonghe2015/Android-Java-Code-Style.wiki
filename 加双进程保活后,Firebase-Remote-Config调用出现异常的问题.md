@@ -22,4 +22,8 @@ throw new IllegalStateException("Default FirebaseApp is not initialized in this 
 在该进程中没有调用初始化firebase导致的
 
 ## 3.解决办法
-双进程Service里面有调用Remote Config的话,在之前调用FirebaseApp.initializeApp(this);确保调用之前已经初始化.
+双进程Service里面有调用Remote Config的话,在之前调用
+```java
+FirebaseApp.initializeApp(this);
+```
+确保调用之前已经初始化.
