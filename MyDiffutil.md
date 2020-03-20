@@ -295,3 +295,6 @@ public class DiffAdapter extends RecyclerView.Adapter<DiffAdapter.DiffVH> {
 1.如果我们的list过大，这个计算出DiffResult的时间还是蛮久的，所以我们应该将获取DiffResult的过程放到子线程中，并在主线程中更新RecyclerView。 
 
 2.DiffUtil可以做到，在某项Item只有内容(data)变化，位置(position)未变化时，完成部分更新（官方称之为Partial bind，部分绑定）。
+
+## Demo
+[MyDiffUtil](git@github.com:xiaoniudonghe2015/MyDiffUtil.git)
