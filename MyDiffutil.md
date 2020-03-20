@@ -1,9 +1,11 @@
 ## 1.概述
 DiffUtil是support-v7:24.2.0中的新工具类，它用来比较两个数据集，寻找出旧数据集-》新数据集的最小变化量。 
-，它最大的用处就是在RecyclerView刷新时，不再无脑mAdapter.notifyDataSetChanged()。 
+它最大的用处就是在RecyclerView刷新时，不再无脑mAdapter.notifyDataSetChanged()。 
 
 以前无脑mAdapter.notifyDataSetChanged()有两个缺点：
+
 ·不会触发RecyclerView的动画（删除、新增、位移、change动画）
+
 ·性能较低，毕竟是无脑的刷新了一遍整个RecyclerView , 极端情况下：新老数据集一模一样，效率是最低的。
 
 使用DiffUtil后，改为如下代码：
@@ -26,7 +28,7 @@ adapter.notifyItemRangeChanged(position, count, payload);
 在将newDatas 设置给Adapter之前，先调用DiffUtil.calculateDiff()方法，计算出新老数据集转化的最小更新集，就是DiffUtil.DiffResult对象。
 DiffUtil.calculateDiff()方法定义如下：
 第一个参数是DiffUtil.Callback对象，
-第二个参数代表是否检测Item的移动，改为false算法效率更高，按需设置，我们这里是true。
+第二个参数代表是否检测Item的移动
 ```java
 public static DiffResult calculateDiff(Callback cb, boolean detectMoves)
 ```
@@ -74,6 +76,7 @@ public void onBindViewHolder(VH holder, int position, List<Object> payloads)方�
 
 
 ## 4.核心代码
+子线程计算DiffUtil.DiffResult
 ```java
 new Thread(new Runnable() {
                 @Override
@@ -86,6 +89,7 @@ new Thread(new Runnable() {
             }).start();
 ```
 
+主线程刷新adapter
 ```java
 private Handler mHandler = new Handler() {
         @Override
@@ -102,71 +106,6 @@ private Handler mHandler = new Handler() {
         }
     };
 ```
-
-```java
-public class DiffAdapter extends RecyclerView.Adapter<DiffAdapter.DiffVH> {
-    private List<TestBean> mDatas;
-    private Context mContext;
-    private LayoutInflater mInflater;
-
-    public DiffAdapter(Context mContext, List<TestBean> mDatas) {
-        this.mContext = mContext;
-        this.mDatas = mDatas;
-        mInflater = LayoutInflater.from(mContext);
-    }
-
-    public void setDatas(List<TestBean> mDatas) {
-        this.mDatas = mDatas;
-    }
-
-    @Override
-    public DiffVH onCreateViewHolder(ViewGroup parent, int viewType) {
-        return new DiffVH(mInflater.inflate(R.layout.item_diff, parent, false));
-    }
-
-    @Override
-    public void onBindViewHolder(final DiffVH holder, final int position) {
-        TestBean bean = mDatas.get(position);
-        holder.tv1.setText(bean.getName());
-        holder.tv2.setText(bean.getDesc());
-    }
-
-    @Override
-    public void onBindViewHolder(DiffVH holder, int position, List<Object> payloads) {
-        if (payloads.isEmpty()) {
-            onBindViewHolder(holder, position);
-        } else {
-            Bundle payload = (Bundle) payloads.get(0);
-            TestBean bean = mDatas.get(position);
-            for (String key : payload.keySet()) {
-                switch (key) {
-                    case "KEY_DESC":
-                        holder.tv2.setText(bean.getDesc());
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-    }
-
-    @Override
-    public int getItemCount() {
-        return mDatas != null ? mDatas.size() : 0;
-    }
-
-    class DiffVH extends RecyclerView.ViewHolder {
-        TextView tv1, tv2;
-
-        public DiffVH(View itemView) {
-            super(itemView);
-            tv1 = (TextView) itemView.findViewById(R.id.tv1);
-            tv2 = (TextView) itemView.findViewById(R.id.tv2);
-        }
-    }
-}
-```
-通过下标0取出我们在getChangePayload方法里返回的payload，然后遍历payload的key，根据key检索，如果payload里携带有相应的改变，就取出来 然后更新在ItemView上。 
 
 ### DiffUtil，我们需要且仅需要额外编写一个类
 们需要实现一个继承自DiffUtil.Callback的类，实现它的四个abstract方法。
@@ -239,9 +178,120 @@ public class DiffCallBack extends DiffUtil.Callback {
         }
         return true; //默认两个data内容是相同的
     }
+
+ /**
+     * When {@link #areItemsTheSame(int, int)} returns {@code true} for two items and
+     * {@link #areContentsTheSame(int, int)} returns false for them, DiffUtil
+     * calls this method to get a payload about the change.
+     * <p>
+     * 当{@link #areItemsTheSame(int, int)} 返回true，且{@link #areContentsTheSame(int, int)} 返回false时，DiffUtils会回调此方法，
+     * 去得到这个Item（有哪些）改变的payload。
+     * <p>
+     * For example, if you are using DiffUtil with {@link RecyclerView}, you can return the
+     * particular field that changed in the item and your
+     * {@link android.support.v7.widget.RecyclerView.ItemAnimator ItemAnimator} can use that
+     * information to run the correct animation.
+     * <p>
+     * 例如，如果你用RecyclerView配合DiffUtils，你可以返回  这个Item改变的那些字段，
+     * {@link android.support.v7.widget.RecyclerView.ItemAnimator ItemAnimator} 可以用那些信息去执行正确的动画
+     * <p>
+     * Default implementation returns {@code null}.\
+     * 默认的实现是返回null
+     *
+     * @param oldItemPosition The position of the item in the old list
+     * @param newItemPosition The position of the item in the new list
+     * @return A payload object that represents the change between the two items.
+     * 返回 一个 代表着新老item的改变内容的 payload对象，
+     */
+    @Nullable
+    @Override
+    public Object getChangePayload(int oldItemPosition, int newItemPosition) {
+        //实现这个方法 就能成为文艺青年中的文艺青年
+        // 定向刷新中的部分更新
+        // 效率最高
+        //只是没有了ItemChange的白光一闪动画，（反正我也觉得不太重要）
+        TestBean oldBean = mOldDatas.get(oldItemPosition);
+        TestBean newBean = mNewDatas.get(newItemPosition);
+
+        //这里就不用比较核心字段了,一定相等
+        Bundle payload = new Bundle();
+        if (!oldBean.getDesc().equals(newBean.getDesc())) {
+            payload.putString("KEY_DESC", newBean.getDesc());
+        }
+        if (payload.size() == 0)//如果没有变化 就传空
+            return null;
+        return payload;//
+    }
 }
 ```
 
+DiffAdapter
+```java
+public class DiffAdapter extends RecyclerView.Adapter<DiffAdapter.DiffVH> {
+    private List<TestBean> mDatas;
+    private Context mContext;
+    private LayoutInflater mInflater;
+
+    public DiffAdapter(Context mContext, List<TestBean> mDatas) {
+        this.mContext = mContext;
+        this.mDatas = mDatas;
+        mInflater = LayoutInflater.from(mContext);
+    }
+
+    public void setDatas(List<TestBean> mDatas) {
+        this.mDatas = mDatas;
+    }
+
+    @Override
+    public DiffVH onCreateViewHolder(ViewGroup parent, int viewType) {
+        return new DiffVH(mInflater.inflate(R.layout.item_diff, parent, false));
+    }
+
+    @Override
+    public void onBindViewHolder(final DiffVH holder, final int position) {
+        TestBean bean = mDatas.get(position);
+        holder.tv1.setText(bean.getName());
+        holder.tv2.setText(bean.getDesc());
+    }
+
+    @Override
+    public void onBindViewHolder(DiffVH holder, int position, List<Object> payloads) {
+        if (payloads.isEmpty()) {
+            onBindViewHolder(holder, position);
+        } else {
+            Bundle payload = (Bundle) payloads.get(0);
+            TestBean bean = mDatas.get(position);
+            for (String key : payload.keySet()) {
+                switch (key) {
+                    case "KEY_DESC":
+                        holder.tv2.setText(bean.getDesc());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return mDatas != null ? mDatas.size() : 0;
+    }
+
+    class DiffVH extends RecyclerView.ViewHolder {
+        TextView tv1, tv2;
+
+        public DiffVH(View itemView) {
+            super(itemView);
+            tv1 = (TextView) itemView.findViewById(R.id.tv1);
+            tv2 = (TextView) itemView.findViewById(R.id.tv2);
+        }
+    }
+}
+```
+通过下标0取出我们在getChangePayload方法里返回的payload，然后遍历payload的key，根据key检索，如果payload里携带有相应的改变，就取出来 然后更新在ItemView上。 
+
 ## 5.总结
 1.如果我们的list过大，这个计算出DiffResult的时间还是蛮久的，所以我们应该将获取DiffResult的过程放到子线程中，并在主线程中更新RecyclerView。 
+
 2.DiffUtil可以做到，在某项Item只有内容(data)变化，位置(position)未变化时，完成部分更新（官方称之为Partial bind，部分绑定）。
