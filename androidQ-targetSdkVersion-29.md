@@ -100,7 +100,7 @@ Android 10 引入了 ACCESS_BACKGROUND_LOCATION 权限（危险权限）。
 
 电话
 
-TelephonyManager
+## TelephonyManager
 
 •getCellLocation()
 
@@ -130,7 +130,7 @@ TelephonyManager
 
 •onServiceStateChanged()
 
-WLAN
+## WLAN
 
 •WifiManager
 
@@ -149,7 +149,7 @@ WLAN
 •WifiRttManager
 
 
-蓝牙
+## 蓝牙
 
 •BluetoothAdapter
 
@@ -172,11 +172,11 @@ Android 10上该权限已废弃
 应用处于后台时，无法启动Activity
 既然是限制，那么肯定有不受限的情况，主要有以下几点：
 
-	•	应用具有可见窗口，例如前台 Activity。
-	•	应用在前台任务的返回栈中已有的 Activity。
-	•	应用在 Recents 上现有任务的返回栈中已有的 Activity。Recents 就是我们的任务管理列表。
-	•	应用收到系统的 PendingIntent 通知。
-	•	应用收到它应该在其中启动界面的系统广播。示例包括 ACTION_NEW_OUTGOING_CALL 和 SECRET_CODE_ACTION。应用可在广播发送几秒钟后启动 Activity。
+•应用具有可见窗口，例如前台 Activity。
+•应用在前台任务的返回栈中已有的 Activity。
+•应用在 Recents 上现有任务的返回栈中已有的 Activity。Recents 就是我们的任务管理列表。
+•应用收到系统的 PendingIntent 通知。
+•应用收到它应该在其中启动界面的系统广播。示例包括 ACTION_NEW_OUTGOING_CALL 和 SECRET_CODE_ACTION。应用可在广播发送几秒钟后启动 Activity。
 
 用户已向应用授予 SYSTEM_ALERT_WINDOW 权限，或是在应用权限页开启后台弹出页面的开关
 
@@ -273,11 +273,11 @@ public static boolean isNightMode(Context context) {
 
 受影响的方法包括：
 
-Build
+## Build
 	
 •getSerial()
 
-TelephonyManager
+## TelephonyManager
 	
 •getImei()
 
