@@ -5,13 +5,13 @@ Android 10 中引入了Scoped Storage 的概念，通过添加外部存储访问
 
 首先明确一个概念，外部储存和内部储存。
 
-### 内部储存：/data 目录。一般我们使用getFilesDir() 或 getCacheDir() 方法获取本应用的内部储存路径，读写该路径下的文件不需要申请储存空间读写权限，且卸载应用时会自动删除。
+内部储存：/data 目录。一般我们使用getFilesDir() 或 getCacheDir() 方法获取本应用的内部储存路径，读写该路径下的文件不需要申请储存空间读写权限，且卸载应用时会自动删除。
 
-### 外部储存：/storage 或 /mnt 目录。一般我们使用getExternalStorageDirectory()方法获取的路径来存取文件。
+外部储存：/storage 或 /mnt 目录。一般我们使用getExternalStorageDirectory()方法获取的路径来存取文件。
 
 最简单粗暴的方法就是在AndroidManifest.xml中添加 android:requestLegacyExternalStorage="true"来请求使用旧的存储模式。
 
-但是在下一个版本的Android中，此条配置将会失效，将强制采用外部储存限制.
+但是不推荐，因为在下一个版本的Android中，此条配置将会失效，将强制采用外部储存限制.
 
 以前我们习惯使用Environment.getExternalStorageDirectory()方法，那么现在可以使用getExternalFilesDir()方法（包括下载的安装包这类的文件）。如果是缓存类型文件，可以放到getExternalCacheDir()路径下。
 
@@ -101,40 +101,67 @@ Android 10 引入了 ACCESS_BACKGROUND_LOCATION 权限（危险权限）。
 电话
 
 TelephonyManager
-	•	    getCellLocation()
-	•	    getAllCellInfo()
-	•	    requestNetworkScan()
-	•	    requestCellInfoUpdate()
-	•	    getAvailableNetworks()
-	•	    getServiceState()
-	•	    TelephonyScanManager
-	•	    requestNetworkScan()
-	•	    TelephonyScanManager.NetworkScanCallback
-	•	    onResults()
-	•	    PhoneStateListener
-	•	    onCellLocationChanged()
-	•	    onCellInfoChanged()
-	•	    onServiceStateChanged()
+
+•getCellLocation()
+
+•getAllCellInfo()
+
+•requestNetworkScan()
+
+•requestCellInfoUpdate()
+
+•getAvailableNetworks()
+
+•getServiceState()
+
+•TelephonyScanManager
+
+•requestNetworkScan()
+
+•TelephonyScanManager.NetworkScanCallback
+
+•onResults()
+
+•PhoneStateListener
+
+•onCellLocationChanged()
+
+•onCellInfoChanged()
+
+•onServiceStateChanged()
 
 WLAN
 
-	•	WifiManager
-	▪	startScan()
-	▪	getScanResults()
-	▪	getConnectionInfo()
-	▪	getConfiguredNetworks()
-	•	WifiAwareManager
-	•	WifiP2pManager
-	•	WifiRttManager
+•WifiManager
+
+▪startScan()
+
+▪getScanResults()
+
+▪getConnectionInfo()
+
+▪getConfiguredNetworks()
+
+•WifiAwareManager
+
+•WifiP2pManager
+
+•WifiRttManager
+
 
 蓝牙
 
-	•	BluetoothAdapter
-	▪	startDiscovery()
-	▪	startLeScan()
-	•	BluetoothAdapter.LeScanCallback
-	•	BluetoothLeScanner
-	▪	startScan()
+•BluetoothAdapter
+
+▪startDiscovery()
+
+▪startLeScan()
+
+•BluetoothAdapter.LeScanCallback
+
+•BluetoothLeScanner
+
+▪startScan()
 
 我们可以根据上面提供的具体类和方法，在适配项目中检查是否有使用到并及时处理。
 
@@ -188,9 +215,11 @@ NotificationChannel channel = new NotificationChannel(channelId, "xxx", No
 # 5.深色主题
 Android 10 新增了一个系统级的深色主题（在系统设置中开启）。虽然深色主题并不是强制适配项，但是它可以带给用户更好的体验：
 
-	•	可大幅减少耗电量。OLED 屏幕中每个像素都是自主发光，所以在显示深色元素时像素所消耗的电流更低，尤其在纯黑颜色时像素点可以完全关闭来达到省电的效果。
-	•	为弱视以及对强光敏感的用户提高可视性。深色可以降低屏幕的整体视觉亮度，减少对眼睛的视觉压力。
-	•	让所有人都可以在光线较暗的环境中更轻松地使用设备
+•可大幅减少耗电量。OLED 屏幕中每个像素都是自主发光，所以在显示深色元素时像素所消耗的电流更低，尤其在纯黑颜色时像素点可以完全关闭来达到省电的效果。
+
+•为弱视以及对强光敏感的用户提高可视性。深色可以降低屏幕的整体视觉亮度，减少对眼睛的视觉压力。
+
+•让所有人都可以在光线较暗的环境中更轻松地使用设备
 ## 1.手动适配（资源替换）
 官方文档中提到的继承Theme.AppCompat.DayNight 或者 Theme.MaterialComponents.DayNight的方法，但这只是将我们使用的各种View的默认样式进行了适配，并不太适用于实际项目的适配。因为具体的项目中的View都按照设计的风格进行了重定义
 
@@ -245,21 +274,27 @@ public static boolean isNightMode(Context context) {
 受影响的方法包括：
 
 Build
-	•	getSerial()
+	
+•getSerial()
 
 TelephonyManager
-	•	getImei()
-	•	getDeviceId()
-	•	getMeid()
-	•	getSimSerialNumber()
-	•	getSubscriberId()
+	
+•getImei()
+
+•getDeviceId()
+
+•getMeid()
+
+•getSimSerialNumber()
+
+•getSubscriberId()
 
 从 Android 10 开始，应用必须具有 READ_PRIVILEGED_PHONE_STATE 特许权限才能正常使用以上这些方法。
 
 如果你的应用没有该权限，却仍然使用了以上的方法，则返回的结果会因目标 SDK 版本而异：
 
-	•	如果应用以 Android 10 或更高版本为目标平台，则会发生 SecurityException。
-	•	如果应用以 Android 9（API 级别 28）或更低版本为目标平台，则相应方法会返回 null 或占位符数据（如果应用具有 READ_PHONE_STATE 权限）。否则，会发生 SecurityException。
+•如果应用以 Android 10 或更高版本为目标平台，则会发生 SecurityException。
+•如果应用以 Android 9（API 级别 28）或更低版本为目标平台，则相应方法会返回 null 或占位符数据（如果应用具有 READ_PHONE_STATE 权限）。否则，会发生 SecurityException。
 
 # 9.限制对屏幕内容的访问
 为了保护用户的屏幕内容，Android 10 更改了 READ_FRAME_BUFFER、CAPTURE_VIDEO_OUTPUT 和 CAPTURE_SECURE_VIDEO_OUTPUT 权限的作用域，从而禁止以静默方式访问设备的屏幕内容。从 Android 10 开始，这些权限只能通过签名访问。
