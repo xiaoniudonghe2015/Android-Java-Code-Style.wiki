@@ -62,7 +62,7 @@ java.io.FileNotFoundException: open failed: EACCES (Permission denied)
 ```
 应用在卸载后，会将App-specific目录下的数据删除，如果在AndroidManifest.xml中声明：android:hasFragileUserData="true"用户可以选择是否保留。
 # 2.权限变化
-## 1.在后台运行时访问设备位置信息需要权限
+## 在后台运行时访问设备位置信息需要权限
 
 Android 10 引入了 ACCESS_BACKGROUND_LOCATION 权限（危险权限）。
 ```java
@@ -173,12 +173,16 @@ Android 10上该权限已废弃
 既然是限制，那么肯定有不受限的情况，主要有以下几点：
 
 •应用具有可见窗口，例如前台 Activity。
+
 •应用在前台任务的返回栈中已有的 Activity。
+
 •应用在 Recents 上现有任务的返回栈中已有的 Activity。Recents 就是我们的任务管理列表。
+
 •应用收到系统的 PendingIntent 通知。
+
 •应用收到它应该在其中启动界面的系统广播。示例包括 ACTION_NEW_OUTGOING_CALL 和 SECRET_CODE_ACTION。应用可在广播发送几秒钟后启动 Activity。
 
-用户已向应用授予 SYSTEM_ALERT_WINDOW 权限，或是在应用权限页开启后台弹出页面的开关
+•用户已向应用授予 SYSTEM_ALERT_WINDOW 权限，或是在应用权限页开启后台弹出页面的开关
 
 因为此项行为变更适用于在 Android 10 上运行的所有应用，所以这一限制导致最明显的问题就是点击推送信息时，有些应用无法进行正常的跳转（具体的实现问题导致）。所以针对这类问题，可以采取PendingIntent的方式，发送通知时使用setContentIntent方法
 
@@ -268,7 +272,7 @@ public static boolean isNightMode(Context context) {
     return currentNightMode == Configuration.UI_MODE_NIGHT_YES;
 }
 ```
-# 7.标识符和数据
+# 6.标识符和数据
 对不可重置的设备标识符实施了限制
 
 受影响的方法包括：
@@ -294,29 +298,31 @@ public static boolean isNightMode(Context context) {
 如果你的应用没有该权限，却仍然使用了以上的方法，则返回的结果会因目标 SDK 版本而异：
 
 •如果应用以 Android 10 或更高版本为目标平台，则会发生 SecurityException。
+
 •如果应用以 Android 9（API 级别 28）或更低版本为目标平台，则相应方法会返回 null 或占位符数据（如果应用具有 READ_PHONE_STATE 权限）。否则，会发生 SecurityException。
 
-# 9.限制对屏幕内容的访问
+# 8.限制对屏幕内容的访问
 为了保护用户的屏幕内容，Android 10 更改了 READ_FRAME_BUFFER、CAPTURE_VIDEO_OUTPUT 和 CAPTURE_SECURE_VIDEO_OUTPUT 权限的作用域，从而禁止以静默方式访问设备的屏幕内容。从 Android 10 开始，这些权限只能通过签名访问。
+
 需要访问设备屏幕内容的应用应使用 MediaProjection API，此 API 会显示提示，要求用户同意访问。
 
-# 10.限制了对剪贴板数据的访问权限
+# 9.限制了对剪贴板数据的访问权限
 
 除非您的应用是默认输入法 (IME) 或是目前处于焦点的应用，否则它无法访问 Android 10 或更高版本平台上的剪贴板数据。
 
-# 11.对启用和停用 WLAN 实施了限制
+# 10.对启用和停用 WLAN 实施了限制
 
 以 Android 10 或更高版本为目标平台的应用无法启用或停用 WLAN。WifiManager.setWifiEnabled()方法始终返回 false。
 
 如果您需要提示用户启用或停用 WLAN，请使用设置面板。
-# 12.摄像头和连接性
-对访问摄像头详情和元数据的权限实施了限制
+# 11.摄像头和连接性
+## 对访问摄像头详情和元数据的权限实施了限制
 Android 10 更改了 getCameraCharacteristics() 方法默认返回的信息的广度。具体而言，您的应用必须具有 CAMERA 权限才能访问此方法的返回值中可能包含的设备特定元数据
 
-# 13.折叠屏
+# 12.折叠屏
 Android10上对折叠屏设备有了更好的支持，对于有折叠屏适配的需求，可以参看为可折叠设备构建应用 和 华为折叠屏应用开发指导。
 
-# 14.限制非 SDK 接口的更新
+# 13.限制非 SDK 接口的更新
 
 # 对应用的影响
 ## Sms/Sms Pro/Sms2020
