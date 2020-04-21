@@ -280,3 +280,12 @@ Android 10 更改了 getCameraCharacteristics() 方法默认返回的信息的�
 
 # 13.折叠屏
 Android10上对折叠屏设备有了更好的支持，对于有折叠屏适配的需求，可以参看为可折叠设备构建应用 和 华为折叠屏应用开发指导。
+
+# 14.限制非 SDK 接口的更新
+
+# 对应用的影响
+## Sms/Sms Pro/Sms2020
+
+## Messenger/Messenger2020
+
+## Messenger Pro
