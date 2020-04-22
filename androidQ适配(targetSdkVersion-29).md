@@ -547,7 +547,28 @@ if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P){
 ```
 # 对应用的影响
 ## Sms/Sms Pro/Sms2020
+1.发送彩信有问题
+crash
+```java
+    Process: com.link.messages.sms, PID: 25460
+    java.lang.ArrayIndexOutOfBoundsException: length=1; index=-2
+        at com.link.messages.sms.transaction.TransactionService.releaseNetworkRequest(TransactionService.java:690)
+        at com.link.messages.sms.transaction.TransactionService.endMmsConnectivity22(TransactionService.java:668)
+        at com.link.messages.sms.transaction.TransactionService.endMmsConnectivity22(TransactionService.java:657)
+        at com.link.messages.sms.transaction.TransactionService.endMmsConnectivity(TransactionService.java:647)
+        at com.link.messages.sms.transaction.TransactionService.onNewIntent(TransactionService.java:277)
+        at com.link.messages.sms.transaction.TransactionService$ServiceHandler.handleMessage(TransactionService.java:875)
+```
+2.备份还原有问题，不能备份还原
+
+3.自定义铃声有问题，不能选择sd卡中的铃声
+
+4.设置默认短信，点击没反应
+
+5.壁纸应用不了，gif用不了
 
 ## Messenger/Messenger2020
-
+没发现问题
 ## Messenger Pro
+不能下载壁纸，ColorCall功能不能用
+  
