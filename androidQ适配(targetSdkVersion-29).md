@@ -579,7 +579,7 @@ crash
 
 4.设置默认短信，点击没反应
 
-5.壁纸应用不了，gif用不了
+5.壁纸应用不了，sticker，gif用不了
 
 ## Messenger/Messenger2020
 没发现问题
