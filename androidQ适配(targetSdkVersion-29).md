@@ -581,6 +581,8 @@ crash
 
 5.壁纸应用不了，sticker，gif用不了
 
+6.sd卡中字体用不了
+
 ## Messenger/Messenger2020
 没发现问题
 ## Messenger Pro
