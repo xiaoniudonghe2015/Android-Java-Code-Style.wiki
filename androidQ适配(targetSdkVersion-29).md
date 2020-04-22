@@ -583,6 +583,10 @@ crash
 
 6.sd卡中字体用不了
 
+7. BluetoothAdapter api用不了（手表相关）
+
+8. FileChannel.map更改
+
 ## Messenger/Messenger2020
 没发现问题
 ## Messenger Pro
