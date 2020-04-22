@@ -16,6 +16,20 @@ Android Q版本以下机型，还是使用老的文件存储方式
 Android Q及以上版本机型，所有应用均需要分区存储, 所以应用需要提前确保支持分区存储
 
 需要注意：在适配AndroidQ的时候还要兼容Q系统版本以下的，使用SDK_VERSION区分
+
+### 有个现象要注意一下：
+
+如果应用通过升级安装，那么还会使用以前的储存模式（Legacy View）。只有通过首次安装或是卸载重新安装才能启用新模式（Filtered View）。
+
+所以在适配时，我们的判断代码如下：
+```java
+    // 使用Environment.isExternalStorageLegacy()来检查APP的运行模式
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && 
+       !Environment.isExternalStorageLegacy()) {
+
+    }
+```
+28升到29没有问题，即使29清了缓存数据
 ## 2.2 新特性概览
 ### 2.2.1 外部存储
 
