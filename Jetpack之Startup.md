@@ -139,4 +139,4 @@ tools：node =“ merge”属性可确保清单合并工具正确解析所有冲
 AppInitializer.getInstance(context)
     .initializeComponent(ExampleLoggerInitializer.class);
 ```
-结果，由于WorkManager是ExampleLogger的依赖项，因此App Startup也将初始化WorkManager。
+由于WorkManager是ExampleLogger的依赖项，因此App Startup也将初始化WorkManager。
