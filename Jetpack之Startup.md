@@ -22,6 +22,7 @@ dependencies {
 您可以通过创建实现Initializer <T>接口的类来定义每个组件初始化程序。该接口定义了两个重要的方法：
 
 create（）方法，其中包含初始化组件并返回T的实例的所有必需操作。
+
 dependency（）方法，返回初始化程序依赖的其他Initializer <T>对象的列表。您可以使用此方法来控制应用程序在启动时运行初始化程序的顺序。
 例如，假设您的应用程序依赖于WorkManager，并且需要在启动时对其进行初始化。定义一个实现Initializer <WorkManager>的WorkManagerInitializer类：
 
@@ -80,6 +81,7 @@ App Startup包含一个特殊的内容提供程序，称为InitializationProvide
 这意味着为了使组件启动程序可被App Startup发现，必须满足以下条件之一：
 
 组件初始化程序在InitializationProvider清单条目下具有一个对应的<meta-data>条目。
+
 组件初始值设定项已通过可发现的初始值设定项在dependencies（）方法中列出。
 再次考虑带有WorkManagerInitializer和ExampleLoggerInitializer的示例。 为确保App Startup可以发现这些初始化程序，请将以下内容添加到清单文件中：
 ```java
@@ -102,7 +104,7 @@ tools：node =“ merge”属性可确保清单合并工具正确解析所有冲
 
 您必须首先对要手动初始化的所有组件禁用自动初始化。
 
-7.禁用单个组件的自动初始化
+## 7.禁用单个组件的自动初始化
 要禁用单个组件的自动初始化，请从清单中删除该组件的初始化程序的<meta-data>条目。
 
 例如，将以下内容添加到清单文件中将禁用ExampleLogger的自动初始化：
